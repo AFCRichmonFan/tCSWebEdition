@@ -1,4 +1,5 @@
-//added github repo!
+//Github repo officially active!
+//Lets do this!
 
 let playerImageRot = 0;
 let currentNPC;

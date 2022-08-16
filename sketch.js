@@ -1,3 +1,5 @@
+//added github repo!
+
 let playerImageRot = 0;
 let currentNPC;
 let chat = 0;

@@ -27,27 +27,7 @@ let sideQuests = [
 		],
 		[],
 		0,
-	new hero("Stumpy the Stump",3,
-		2,4,4,2,
-		1,0,
-		new ability(
-                        "Charge",
-                        "Charge at an enemy. 50% chance to inflict the PAR effect for 2 turns.",
-                        1,
-                        [
-                                new chunk(6, 3, 2, 2, 0.5),
-                        ]
-                ),
-		new ability(
-                        "Bide",
-                        "Gives you 300% ATK for one turn, and – 50% DEF for 2 turns ",
-                        0,
-                        [
-                                new chunk(2, 5, 1, 3),
-                                new chunk(2, 6, 2, -0.5),
-                        ]
-
-		)
+		1
 		)
 	),
 
@@ -877,7 +857,10 @@ let heroData = [
                 ),
 		defaultWeapon,defaultArmor,
 	),
-	new hero("Gakoa",0,
+];
+
+let allHeros = [
+	new hero("Gakoa",5,
 		4,1,3,4,
 		0,0,
 		new ability(
@@ -902,8 +885,33 @@ let heroData = [
 		),
 		defaultWeapon,defaultArmor,
 	),
-];
+	new hero("Stumpy the Stump",2
+		1,4,5,2,
+		0,0,
+		new ability(
+                        "Goblin Trickery",
+                        "Utilize goblin tricks to help your team m0ove quickly."
+				+ "Reduces the enemy team's SPD by 25%, while increasing the hero team's SPD by 25%",
+                        4,
+                        [
+                                new chunk(4, 7, 2, .25),
+                                new chunk(5, 7, 2, -.25)
+                        ]
+		),
+		new ability(
+                        "Goblin Trickery",
+                        "Utilize goblin tricks to help your team m0ove quickly."
+				+ "Reduces the enemy team's SPD by 25%, while increasing the hero team's SPD by 25%",
+                        4,
+                        [
+                                new chunk(4, 7, 2, .25),
+                                new chunk(5, 7, 2, -.25)
+                        ]
+		),
+		defaultWeapon,defaultArmor,
+	),
 
+]
 
 
 //for placing buttons in menus

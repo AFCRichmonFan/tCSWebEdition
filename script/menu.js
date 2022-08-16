@@ -1,0 +1,1252 @@
+
+function calculateChances ()  {
+
+	resetChances();
+
+	for(var i in catalysts){
+		if(catalysts[i] != -1){
+		     catalystRares[i] = catalysts[i].rarety;
+		} else {
+			catalystRares[i] = 0;
+		}
+	}
+
+	var points = 0;
+	var hold = 0;
+
+	for (var i in catalystRares){
+		cat = catalystRares[i];
+
+		if(cat != 0){ //we have a cat in menu
+			
+			//first add the new points to out point total
+			points += Edata.ppr[cat-1];
+
+			//this will loop through our threshholds, basically checking if user has min points for each rarety
+			for(var t in Edata.threshHolds){
+				var thresh = Edata.threshHolds[t];
+
+				//check to see if we have enough points to meet the next level threshold
+				if(points >= thresh){
+					//add to our chance
+					chances[t] += Edata.ppp[t] * Edata.ppr[cat-1];
+				}
+			}
+
+		}
+	}
+
+	for(var i in chances) {
+		if(chances[i] > 100) chances[i] = 100;
+	}
+}
+
+
+class saveDataArray {
+
+	constructor () {
+		this.saves = [];
+
+		this.loginData = "";
+	}
+}
+
+function detectMenuImput(menuu){
+		if(menu < 5 && menu >0){
+			if(imput < 5 && imput > 0){
+				menu = imput;
+				addMenuButtons(menu);
+			}
+		}
+	switch (menuu){
+
+		case 12:
+
+			if(imput != 12 && imput > 0) {
+				currentQuest = JSON.parse(imput) -1;
+				menu = 1;
+				addMenuButtons(1);
+				return;
+			}
+
+			break;
+
+
+		case 11:
+	
+			if(imput == 5) {
+				chat ++;
+
+				addMenuButtons(menu);
+			}
+			break;
+
+		case 1: //party inventory btn clicks
+			//swap the hero who's stats are being displayed
+
+			if(imput == 7){
+				menu = 12;
+				console.log('open side quest menu');
+				addMenuButtons(menu);
+			}
+
+			if(imput >= 80) {
+				invHero = imput - 80;
+				addMenuButtons(menu);
+			}
+
+			if(imput == 51){
+				console.log('Switch hero weapon');
+				
+
+				itemModal.filterLock = true;
+
+                        	itemModal.calculateSize();
+                        	itemModal.loadButtons();
+
+                        
+				itemModal.toggle = true;
+
+				menu = 22;
+
+				addMenuButtons(menu);
+
+				itemModal.filters = [2];
+
+				itemModal.reload();
+
+				wpnSwapType = 1;
+			}
+			
+			if(imput == 53){
+				console.log('Switch hero armor');
+
+				itemModal.filterLock = true;
+
+                        	itemModal.calculateSize();
+                        	itemModal.loadButtons();
+
+                        
+				itemModal.toggle = true;
+
+				menu = 22;
+
+				addMenuButtons(menu);
+
+				itemModal.filters = [3];
+
+				itemModal.reload();
+
+				wpnSwapType = 2;
+
+			}
+			
+
+			break;
+
+		case 2: //inventory item display
+
+			
+
+			break;
+
+		case 22:
+			if(imput > 0){
+				if(wpnSwapType == 1){
+					var backup = inventory[wpnSwap];
+					
+					inventory.splice(wpnSwap,1);
+					inventory.push(heroData[invHero].wpn);
+					heroData[invHero].wpn = backup;
+	
+					menu = 1;
+					addMenuButtons(menu);
+					itemModal.toggle = false;
+					itemModal.clearFilters();
+				} else {
+					var backup = inventory[wpnSwap];
+					
+					inventory.splice(wpnSwap,1);
+					inventory.push(heroData[invHero].ar);
+					heroData[invHero].ar = backup;
+
+					menu = 1;
+					addMenuButtons(menu);
+					itemModal.toggle = false;
+					itemModal.clearFilters();
+
+				}
+			}
+			break;
+
+		case 4: //settings
+
+			if(imput == 98){
+				menu = 9;
+
+				addMenuButtons(menu);
+			}
+
+			break;
+
+		case 5:
+
+			console.log(imput);
+
+			if(25 >= imput && imput >= 1){
+				console.log("chose recipie");
+
+				if(bsType == 0){
+					rDisplay = WrecipieData[imput-10];
+					//w = true;
+					addMenuButtons(menu);
+				} else {
+					rDisplay = ArecipieData[imput-10];
+					//w = true;
+					addMenuButtons(menu);
+				}
+				if(invSearchA(rDisplay.item1)) {	
+					Buttons.push(new Button(540,200,70,70,41,rDisplay.item1,false));}
+				else{
+					Buttons.push(new Button(540,200,70,70,42,0,false));}
+				
+				if(invSearchA(rDisplay.item2)) {
+					Buttons.push(new Button(540,350,70,70,41,rDisplay.item2,false));}
+				else{
+					Buttons.push(new Button(540,350,70,70,42,0,false));}
+	
+				if(canCraft(rDisplay)){
+					Buttons.push(new Button(540,500,75,75,72,22,"craft",true,"Craftable B)"));
+				}
+				displayR = true;
+				
+			}
+
+			if(imput == 33){
+				bsType = 0;
+				w = true;
+				rDisplay = 0;
+				addMenuButtons(menu);
+			}
+			if(imput == 34){
+				bsType = 1;
+				w = false;
+				rDisplay = 0;
+				addMenuButtons(menu);
+			}
+			if(imput == 72){
+				console.log("crafting time!");
+				craftItem(rDisplay);
+				addMenuButtons(menu);
+				displayR = false;
+
+			}
+
+			break;
+
+		case 6:
+
+
+
+			if(imput > 0){
+				//console.log(wpnSwap);
+				sellItem = inventory[wpnSwap];
+				
+				sellAmount = 1;
+				
+				itemModal.reload();
+			}
+			
+			if(sellItem != undefined){
+				if(imput == -5){
+					console.log("subtract");
+					sellAmount --;
+					if(sellAmount < 1) sellAmount = 1;
+					if(typeOf(sellItem) == "weapon") sellAmount = 1;
+					if(typeOf(sellItem) == "armor") sellAmount = 1;
+				}
+				if(imput == -6){
+					console.log("Add");
+					sellAmount ++;
+					if(sellAmount > sellItem.amount) sellAmount = sellItem.amount;
+					if(typeOf(sellItem) == "weapon") sellAmount = 1;
+					if(typeOf(sellItem) == "armor") sellAmount = 1;
+				}
+				if(imput == -7){
+					console.log("sold some items!");
+					glamCoins += findPrice(sellItem);
+					sellItem.amount -= sellAmount;
+					console.log(wpnSwap);
+					if(typeOf(sellItem) == "weapon") inventory.splice(wpnSwap,1);
+					if(typeOf(sellItem) == "armor") inventory.splice(wpnSwap,1);
+					sellItem = undefined;
+					sellAmount = 1;
+					wpnSwap = undefined;
+					//clearButtons();
+					//openMerchants();
+					itemModal.reload();
+				}
+			}
+
+			break;
+
+
+		case 7: //wizards
+
+			if(!showCat){
+				if(imput == -2){
+					catalysts = [-1,-1,-1,-1,-1];
+					
+					addMenuButtons(menu);
+				}
+				if(imput == -4){
+					showCat = true;
+					itemModal.filters = [2];
+					addMenuButtons(menu);
+				}
+				if(imput == -3){
+					var check = false;
+
+					for(var i in catalysts){
+						if(catalysts[i] == -1) check = true;
+					}
+
+					if(enchantWeapon == 0) check = true;
+
+					if(!check) return;
+					
+					console.log('enchant time!');
+
+					for(var i in catalysts){
+						catalysts[i].amount --;
+						
+						if(catalysts[i] != -1){
+							catalysts[i] = catalysts[i].rarety;
+						} else {
+							catalysts[i] = 0;
+						}
+					}
+
+					enchant(enchantWeapon);
+
+					console.log(inventory);
+
+					catalysts = [-1,-1,-1,-1,-1];
+				
+					resetChances();
+
+					enchantWeapon = 0;
+
+					addMenuButtons(menu);
+
+
+				}
+
+				if(imput > 0){
+					showCat = true;
+					itemModal.filters = [4];
+					addMenuButtons(menu);
+					//itemModal.reload();
+
+				}
+			} else {
+				if(imput > 0){
+					
+					if(itemModal.filters[0] == 4){
+						console.log(imput);
+	
+						catalysts[catSlot] = inventory[imput];
+						catalysts[catSlot].invLoc = imput;
+
+						showCat = false;
+
+						addMenuButtons(menu);
+					} else {
+	
+						enchantWeapon = inventory[imput];
+						
+						console.log(enchantWeapon);
+						enchantWeapon.invLoc = imput;
+
+						showCat = false;
+
+						addMenuButtons(menu);
+						
+					}
+				}
+			}
+
+			break;
+
+	}
+
+}
+
+function displaySellItem(){
+
+	if(typeOf(sellItem) == "item"){
+		Buttons.push(new Button(400,550,90,90,41,sellItem.id,sellItem.name,true));
+	}
+	if(typeOf(sellItem) == "weapon"){
+		Buttons.push(new Button(400,550,90,90,42,sellItem.sprite,sellItem.name,true));
+	}
+	if(typeOf(sellItem) == "armor"){
+		Buttons.push(new Button(400,550,90,90,43,sellItem.sprite+1,sellItem.name,true));
+	}
+}
+
+
+function addMenuButtons (menuu){
+			
+	clearButtons();
+	
+	if(menuu < 5 && menuu >0){
+		console.log('main inv');
+		Buttons.push(new Button(55,25,105,60,1, 101,"Party",false));
+		Buttons.push(new Button(155,25,235,60,2,102,"Inventory",false));
+		Buttons.push(new Button(375,25,125,60,3,103,"Map",false));
+		Buttons.push(new Button(495,25,155,60,4,104,"Settings",false));
+	}
+
+	switch (menuu){
+
+		case 12:
+
+
+			for(var i in sideQuests){
+				if(sideQuests[i].step >= 0) {
+				Buttons.push(new Button(100 + 110*i,100,100,100,15,0,sideQuests[i].title,true,'','',JSON.parse(i)+1));
+				}
+			}
+
+			break;
+
+		case 11: //NPC dialouge
+
+			if(chat == currentChunk.texts.length-1){
+				Buttons.push(new Button(500,525,100,100,5,0));
+			} else {
+				Buttons.push(new Button(500,525,100,100,5,3));
+			}
+
+			break;
+
+		case 1:
+		
+			
+			Buttons.push( new Button (391,398,
+				55,55,
+				51,heroData[invHero].wpn.sprite,heroData[invHero].wpn.name,true ));
+			
+			Buttons.push( new Button (391,478,
+				55,55,
+				53,heroData[invHero].ar.sprite+1,heroData[invHero].ar.name,true ));
+
+
+			var x = 0;
+			var y = 0;
+
+			for(var i in heroData){
+
+				Buttons.push( new Button (40+100 * x,130+ 100 * y, 75, 75,JSON.parse(i)+80,0,heroData[i].name ,true ));
+
+
+				for( var h in heroSquad){
+					if(heroSquad[h] == i){
+						Buttons.push( new Button(40+100 * x, 130+ 100 * y, 
+							25, 25,0, 32+JSON.parse(h),'',false));
+					}
+				}
+
+
+
+				if(x == 2) {x = 0; y ++;}
+
+				x ++;
+			}
+			
+			if (heroSquad[0] != invHero) { Buttons.push(new Button(380,230,45,45,10,32));
+			
+
+			}
+			if (heroSquad[1] != invHero) Buttons.push(new Button(380,280,45,45,11,32));
+			if (heroSquad[2] != invHero) Buttons.push(new Button(380,330,45,45,12,32));
+			
+			
+			//Buttons.push(new Button(500,330,100,100,46,
+				//heroData[invHero].wpn.sprite+1,heroData[invHero].ar.name,true ));
+
+			Buttons.push(new Button(100,560,75,75,7,0,'Side Quests',true));
+
+			break;
+		case 2:
+					itemModal.x = 50;
+					itemModal.y = 150;
+					itemModal.width= 500;
+					itemModal.height = 600;
+
+			itemModal.filterLock = false;
+
+			itemModal.calculateSize();
+			itemModal.loadButtons();
+
+			itemModal.toggle = true;
+
+			break;
+
+		case 3:
+
+
+			break;
+
+		case 4:
+
+			Buttons.push( new Button(100,200,80,50,98,0,"Load Save",true));
+			Buttons.push( new Button(200,200,80,50,99,0,"Save Game",true));
+
+			break;
+
+		case 5: //bs shop
+			displayR = false;
+			if(w){
+				bsType = 0;
+				var h = 0;
+				for(var i in WrecipieData){
+					rc = WrecipieData[i];
+					Buttons.push(new Button(55+90*i,90+115*h,70,70,42,rc.c+1,rc.name,true,'','',JSON.parse(i)+10));
+				}
+			}else{
+				bsType = 1;
+				var h = 0;
+				for(var i in ArecipieData){
+					rc = ArecipieData[i];
+					Buttons.push(new Button(55+90*i,90+115*h,70,70,
+						43,rc.c+1,rc.name,true,'','',JSON.parse(i)+10));
+				}
+		
+			}
+
+			Buttons.push(new Button(350,29,50,50,33,0,"Weapons",true));
+			Buttons.push(new Button(415,29,50,50,34,0,"Armor",true));
+
+
+			break;
+
+		case 6: //merch shop
+			
+			
+			itemModal.y = 130;
+
+			itemModal.height = 400;
+			itemModal.filterLock = false;
+
+			itemModal.calculateSize();
+			itemModal.loadButtons();
+
+			itemModal.toggle = true;
+
+			if(sellItem != undefined){
+				Buttons.push(new Button(500,550,25,50,-5,0));
+				Buttons.push(new Button(575,550,25,50,-6,0));
+				
+				if(sellItem.amount > 0 || sellItem.enchantment != undefined) Buttons.push(new Button(500,600,100,50,-7,0));
+				
+
+			}
+
+			break;
+
+		case 7: //wizards
+
+			if(!showCat){
+
+				calculateChances();
+
+				var cats = [0,0,0,0,0];
+
+				for(var i in catalysts){
+					if(catalysts[i] != -1){
+						cats[i] = catalysts[i].id;
+
+					}
+				}
+
+				var wpnImg = 0;
+
+				if(enchantWeapon != 0){
+					wpnImg = enchantWeapon.sprite;
+				}
+
+				Buttons.push(new Button (50,50,150,150,-1,cats[0],1,0));
+				Buttons.push(new Button (250,50,150,150,-1,cats[1],2,0));
+				Buttons.push(new Button (150,200,150,150,-1,cats[2],3,0));
+				Buttons.push(new Button (50,350,150,150,-1,cats[3],4,0));
+				Buttons.push(new Button (250,350,150,150,-1,cats[4],5,0));
+			
+				Buttons.push(new Button (50,575,75,75,-2,0));
+			
+				Buttons.push(new Button (500,500,150,150,-3,0));
+				Buttons.push(new Button (300,570,100,100,-4,wpnImg));
+			} else {
+					itemModal.toggle = true;
+					itemModal.x = 50;
+					itemModal.y = 150;
+					itemModal.width= 500;
+					itemModal.height = 600;
+					itemModal.calculateSize();
+					itemModal.filterLock = true;
+					itemModal.loadButtons();
+
+			}
+			break;
+
+		case 8: //brewers
+
+
+			break;
+
+		case 9: //load game save
+			
+			var saveData = localStorage.getItem('saveData');
+			
+			saveData = JSON.parse( saveData );
+			
+			console.log(saveData);
+
+			break;
+
+
+		case 10: //save game
+
+
+			break;
+
+
+	}
+}
+
+function displayMenu(menuu){
+	//generic menu data
+	
+	fill( 244, 164,  96 );
+
+	if(menu == 11){
+		//if our current msg is the last msg
+		if(chat == currentChunk.texts.length){
+			
+			//quick refrence
+			quest = currentChunk.quest;
+
+			//does our current chunk move a specific sidequest forward?
+			if(currentChunk.up == sideQuests[quest].step &&
+				sideQuests[quest].step >= 0 //and our sidequest is unlocked
+			) {
+				//move that quest up a step
+				sideQuests[quest].step ++;
+			}
+
+			if(currentChunk.unlock //does our current chunk unlock a sidequest
+				&& sideQuests[currentNPC.quest].step == -1){//and is that sidequest currently locked
+
+					sideQuests[currentNPC.quest].step = 0; //unlock that sidequest
+			}
+
+			//wipe out our dialouge box and close the menu
+			clearButtons();
+			menu = 0;
+			w = true;
+			chat = 0;
+			itemModal.toggle = false;
+
+
+			return;
+		}
+
+		rect(80,500,560,150,15);
+	
+		push();
+
+		textSize(20);
+		fill(0);
+		text(currentNPC.name,100,530);
+		text(currentChunk.texts[chat],100,570);
+
+		pop();
+
+	} else {
+
+		rect(20,20,660,660,15);
+	}
+
+	processButtons();
+
+	switch (menuu) {
+		
+		case 1: //display party inventory
+			
+			image(statBG,250,50,600,600);
+			var curHero = heroData[invHero];
+			textSize(40);
+			fill(0);
+			rect(50,80,100,10);
+			
+			textSize(30);
+			text(curHero.name,390,145);
+			text("Lvl: " + curHero.level,405,205);
+
+			textSize(20);
+			text("Glam Coins: " + glamCoins, 50,500);
+			
+			q = sideQuests[currentQuest];
+			obj = q.objectives[q.step];
+
+			text("Objective: " + obj, 50,550);
+
+			textSize(20);
+			fill(20,20,200);
+			rect(500,174,138*(curHero.xp / curHero.xpND),33,5);
+			fill(0);
+			text(curHero.xp + " / " + curHero.xpND,530,200);
+			
+			fill(200,20,20);11
+			text(curHero.Attack(), 450,304);
+			text("ATK", 442,344);
+			
+			fill(0,191,255);
+			text(curHero.Speed(), 495,256);
+			text("SPD", 440,256);
+	
+			fill(139,0,139);
+			text(curHero.Defence(), 540,304);
+			text("DEF", 540,256);
+			
+			fill(20,200,20);
+			text(curHero.Health(), 495,348);
+			text("HP", 540,344);
+
+			processButtons();
+
+			break; //end menu 0
+		case 2:
+			//items inventory
+
+			itemModal.display();
+
+			break;
+		case 22:
+			//empty items
+
+			itemModal.display();
+
+			break;
+
+		case 5: //blacksmith's
+			textSize(30);
+			strokeWeight(5);
+			for(var g = 0; g < 5; g++){
+				for(var h = 0; h < 5; h++){
+					rect(50+90*g,90+115*h,75,75);
+				}
+			}
+			rect(540,200,75,75);
+			rect(540,350,75,75);
+			processButtons();
+			text("Blacksmith's shop",90,70);
+			strokeWeight(20);
+			line(500,0,500,700);
+			
+			if(displayR){
+				textSize(10);
+				text(rDisplay.name,530,100);
+				fill(200,20,20);
+				textSize(20);
+				if(invSearch(rDisplay.item1) >= rDisplay.amount1) fill(20,200,20);
+				text(invSearch(rDisplay.item1) + "x",630,230);
+	
+				
+				fill(200,20,20);
+				if(invSearch(rDisplay.item2) >= rDisplay.amount2) fill(20,200,20);
+				text(invSearch(rDisplay.item2) + "x",630,380);
+	
+				fill(255);
+				text(rDisplay.amount1 + "x",630,270);
+				text(rDisplay.amount2 + "x",630,420);
+			}
+			
+
+			break;
+
+		case 6: //merch shop
+
+
+			push();
+			fill('#667e99');
+			rect(395,545,100,100);
+
+			itemModal.display();
+			
+			textSize(25);
+			text("Merchant's", 100,50);
+			text("Glam Coins: " + glamCoins, 300,50);
+			
+			fill(255);
+			textSize(20);
+			
+			if(sellItem != undefined){
+				text(sellAmount + "x",540,585);
+				text(findPrice(sellItem) + "g",610,585);
+			}
+			
+			pop();
+			break;
+
+
+		case 5: //blacksmith's
+			textSize(30);
+			strokeWeight(5);
+			for(var g = 0; g < 5; g++){
+				for(var h = 0; h < 5; h++){
+					rect(50+90*g,90+115*h,75,75);
+				}
+			}
+			rect(540,200,75,75);
+			rect(540,350,75,75);
+			processButtons();
+			text("Blacksmith's shop",90,70);
+			strokeWeight(20);
+			line(500,0,500,700);
+			
+			if(displayR){
+				textSize(10);
+				text(rDisplay.name,530,100);
+				fill(200,20,20);
+				textSize(20);
+				if(invSearch(rDisplay.item1) >= rDisplay.amount1) fill(20,200,20);
+				text(invSearch(rDisplay.item1) + "x",630,230);
+	
+				
+				fill(200,20,20);
+				if(invSearch(rDisplay.item2) >= rDisplay.amount2) fill(20,200,20);
+				text(invSearch(rDisplay.item2) + "x",630,380);
+	
+				fill(255);
+				text(rDisplay.amount1 + "x",630,270);
+				text(rDisplay.amount2 + "x",630,420);
+			}
+			
+
+			break;
+
+		case 6: //merch shop
+
+
+			push();
+			fill('#667e99');
+			rect(395,545,100,100);
+
+			itemModal.display();
+			
+			textSize(25);
+			text("Merchant's", 100,50);
+			text("Glam Coins: " + glamCoins, 300,50);
+			
+			fill(255);
+			textSize(20);
+			
+			if(sellItem != undefined){
+				text(sellAmount + "x",540,585);
+				text(findPrice(sellItem) + "g",610,585);
+			}
+			
+			pop();
+			break;
+
+		case 7: //wizards
+
+
+			if(!showCat){
+	
+				push();
+
+				fill(29,187,5);
+
+				translate(500,50);
+
+				rect(0,0,150,350);
+
+				fill(0);
+
+				text('COMMON',20,20);
+				
+				translate(0,350);
+
+				fill(187,183,5);
+
+				rect(0,0,150,-(chances[0] / 100 * 350));
+
+				fill(0);
+				if(chances[0] != 0) text('UNCOMMON',20,-chances[0]/100*350 + 20);
+				
+				fill(240,11,8);
+
+				rect(0,0,150,-(chances[1] / 100 * 350));
+
+				fill(0);
+				
+				if(chances[1] != 0) text('RARE',20,-chances[1]/100*350 + 20);
+				fill(16,3,122);
+
+				rect(0,0,150,-(chances[2] / 100 * 350));
+
+				fill(0);
+				if(chances[2] != 0) text('EPIC',20,-chances[2]/100*350 + 20);
+				
+				fill(131,0,193);
+
+				rect(0,0,150,-(chances[3] / 100 * 350));
+
+				fill(0);
+				if(chances[3] != 0) text('MYTHICAL',20,-chances[3]/100*350 + 20);
+				
+
+
+				pop();
+		
+			} else {
+				itemModal.display();
+			}
+
+			break;
+
+	}
+}
+
+
+function generateInventory(){
+}
+
+function openBlacksmiths (w=true) {
+}
+
+function openMerchants () {
+	console.log("Eh, come here to sell stuff have ye?");
+	
+	var gx = 0;
+	var gy = 0;
+
+
+	for(var i in inventory){
+		if(i < (pageOn * 20)+1 && i >= (pageOn-1)*20) {//limits items to a given page\
+
+			i = JSON.parse(i);
+	
+			itemType = (Object.getPrototypeOf(inventory[i]).constructor.name);
+			console.log(itemType);
+			if(typeMatch(inventory[i]) && (inventory[i].amount > 0 || inventory[i].enchantment != undefined)){
+				if(itemType == "item"){
+					Buttons.push( new Button(80 + 90*gx,150 + 90*gy,75,75,
+						52,inventory[i].id,inventory[i].name,true,i));
+				}
+				else if(itemType == "weapon"){
+					Buttons.push( new Button(80 + 90*gx,150 + 90*gy,75,75,
+						51,inventory[i].sprite,inventory[i].name,true,i));
+				}else if (itemType == "armor"){
+					Buttons.push( new Button(80 + 90*gx,150 + 90*gy,75,75,
+						53,inventory[i].sprite+1,inventory[i].name,true,i));
+				}
+				
+				if(pages > 1 && pageOn != pages) Buttons.push(new Button(625,600,25,50,9,3,"next",true));
+				if(pageOn !=1) Buttons.push(new Button(600,600,25,50,10,4,"back",true));
+				
+				if(gx == 4){
+					gx = -1;
+					gy ++;
+				}
+			gx ++;
+			
+		}
+
+		
+		}
+	}
+}
+
+function openPartyManage () {
+	var h = 0;
+	for (var i = 0; i < 3; i ++){
+		for(var f = 0; f < 3; f ++){
+			if(heroData[h] != undefined){
+				rect(80+120*f, 200+120*i,100,100);
+				if(heroData[h].level >= 1) Buttons.push(new Button(80+120*f,200+120*i,100,100,
+				h,0,heroData[h].name,true));
+				
+			}
+			h++;
+		}
+	}
+}
+
+function heroSwap (slot) {
+
+	console.log("side hero switched");
+	var clickedHero = invHero;
+	var swappedHero = heroSquad[slot];
+	for(var i in heroSquad){
+		if(heroSquad[i] == clickedHero){
+			heroSquad[i] = swappedHero;
+		}
+	}
+	heroSquad[slot] = clickedHero;			
+	
+	console.log(heroData[swappedHero].name + "was swapped out for" + heroData[clickedHero].name);
+	console.log(heroSquad);
+}
+
+
+
+
+function displayInvItems () {
+	Buttons.push(new Button(391,397,55,55,42,
+		heroData[invHero].wpn.sprite+1,heroData[invHero].wpn.name,true,"Damage: "+heroData[invHero].wpn.damage));
+	
+	Buttons.push(new Button(391,482,55,55,43,
+		heroData[invHero].ar.sprite+1,heroData[invHero].ar.name,true,"Defense: "+heroData[invHero].ar.defence));
+	console.log("display weapons for " + heroData[invHero].name);
+	
+	Buttons.push(new Button(150,200,100,100,0,0,"main hero",true));
+	Buttons.push(new Button(90,320,100,100,1,0,"side hero 1",true));
+	Buttons.push(new Button(210,320,100,100,2,0,"side hero 2",true));
+	
+}
+
+function displayWeapons(w=true) {
+	clearButtons();
+	var h = 0;
+	var g = 0;
+	for(var i in inventory){
+		if(w){
+		if(inventory[i].damage != undefined) {
+			Buttons.push(new Button(100+100*h,100,75,75,51,
+				inventory[i].sprite+1,inventory[i].name,true,i, "Damage: " + inventory[i].damage));
+			h ++;
+			if(h==5){
+				h=0;
+				g ++;
+			}
+		}
+		} else {
+		if(inventory[i].defence != undefined) {
+			Buttons.push(new Button(100+100*h,100,75,75,53,
+				inventory[i].sprite+1,inventory[i].name,true,i, "Defence: " + inventory[i].defence));
+			h ++;
+			if(h==5){
+				h=0;
+				g ++;
+			}
+		}
+
+		}
+	}
+}
+
+function loadItems () {
+
+			Buttons.push(new Button(50,90,50,50,
+				0,22,false));
+			Buttons.push(new Button(110,90,50,50,
+				1,0,false));
+			Buttons.push(new Button(170,90,50,50,
+				2,0,false));
+			Buttons.push(new Button(230,90,50,50,
+				3,0,false));
+			Buttons.push(new Button(290,90,50,50,
+				4,0,false));
+	var gx = 0;
+	var gy = 0;
+	var sorted = true;
+	if(invFilters == 0) sorted = false;
+	
+	pages = Math.ceil(inventory.length / 30);
+	
+	console.log("Pages: " + pages);
+console.log(inventory.length + "length");
+	for(var i in inventory){
+		if(i < (pageOn * 30)+1 && i >= (pageOn-1)*30) {//limits items to a given page\
+
+			i = JSON.parse(i);
+	
+			itemType = (Object.getPrototypeOf(inventory[i]).constructor.name);
+			if(typeMatch(inventory[i])){
+				console.log(itemType);
+				if(itemType == "item"){
+					Buttons.push( new Button(80 + 90*gx,150 + 90*gy,75,75,
+						41,inventory[i].id,inventory[i].name,true));
+				}
+				else if(itemType == "weapon"){
+					Buttons.push( new Button(80 + 90*gx,150 + 90*gy,75,75,
+						42,inventory[i].sprite,inventory[i].name,true,
+						"Damage: " + inventory[i].damage,
+						"Weapon Class: " + inventory[i].type));
+				}
+				else if(itemType == "armor"){
+					Buttons.push( new Button(80 + 90*gx,150 + 90*gy,75,75,
+						43,inventory[i].sprite,inventory[i].name,true,
+						"Defense: " + inventory[i].defence,
+						"Armor Class: " + inventory[i].type));
+				}
+				
+				if(pages > 1 && pageOn != pages) Buttons.push(new Button(625,600,25,50,9,3,"next",true));
+				if(pageOn !=1) Buttons.push(new Button(600,600,25,50,10,4,"back",true));
+				
+				if(gx == 5){
+					gx = -1;
+					gy ++;
+				}
+			gx ++;
+			
+		}
+
+		}
+	}
+}
+
+function bc (tabs){
+	for(var t in tabs){
+		if(imput == tabs[t]) return true;
+	}
+	return false;
+}
+
+function typeMatch (id){
+	for(var i in invFilters){
+		if((typeOf(id) == "weapon" || typeOf(id) == "armor") && invFilters[i] == 1){
+			return true;
+		} else if (typeOf(id) == "item" && invFilters[i] == 0) {
+			return true;
+		}
+	}
+	return false;
+}
+
+function typeOf (item) {
+	return (Object.getPrototypeOf(item).constructor.name);
+}
+
+let prices = [56, 168, 281, 393, 506];
+
+function findPrice (item){
+	var basePrice = prices[item.rarety-1] * sellAmount;
+	if(typeOf(item) == "weapon"){
+		return basePrice * 7;
+	}
+	return basePrice;
+}
+
+
+
+class Enchantment {
+
+	constructor (n,r,b){
+		this.name = n;
+		this.rarety = r;
+		this.blocks = b;
+	}
+}
+
+class Block {
+	constructor (t,p1=0,p2=0,p3=0,p4=0,p5=0,p6=0){
+		this.type = t;
+		this.p1 = p1;
+		this.p2 = p2;
+		this.p3 = p3;
+		this.p4 = p4;
+		this.p5 = p5;
+		this.p6 = p6;
+	}
+}
+
+const Edata = {
+	ppp: [
+		9,//uc
+		3,//r
+		0.7,//e
+		0.3,//m
+		
+	],
+
+	threshHolds: [
+		0,//uc
+		9,//r
+		50,//e
+		80//m
+	],
+
+	ppr : [
+		1,
+		4,
+		10,
+		35,
+		50
+	],
+
+	
+
+	wpns: [
+		c = [
+			new Enchantment (
+				"Sharpened I",
+				1,
+				[
+					new Block(
+						5, 0.5
+					),
+				]
+			)
+		],
+		uc = [
+			new Enchantment (
+				"Sharpened II",
+				1,
+				[
+					new Block(
+						5, 1
+					),
+				]
+			)
+		]
+	]
+};
+
+var chances = [0,0,0,0];
+
+function resetChances () {
+	chances = [0,0,0,0];
+}
+
+function enchant (item) {
+
+	Rarety = 0;
+
+	var roll = Math.random() * 100;
+
+	for(var i in chances){
+		console.log(chances[i] + ' >= ' + roll );
+		if(chances[i] >= roll){
+			Rarety ++;
+		}
+	}
+
+	if(item.damage != undefined){
+		//should work!!!
+		var choice = Edata.wpns[Rarety][
+		(Math.round( Math.random() * (Edata.wpns[Rarety].length - 1))) 
+		];
+	}
+	console.log('You got: ');
+	console.log(choice);
+
+	//aplies the new enchantment!
+	item.enchantment = choice;
+
+	return;
+}

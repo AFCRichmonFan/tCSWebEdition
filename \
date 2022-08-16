@@ -1,0 +1,91 @@
+
+//sets up battle varaibles based on mx+my
+function generateBattle(){
+	setBattleVars();
+	
+	console.log(heroSquad);
+	//temp back button - remove when done testing
+	Buttons.push( new Button(10,10,50,50,0,0,"Exit"));
+	hero = heroData[heroSquad[0]];
+	//chooses battle out of the random ones avalable
+	var battleNeeded = calculatePartyLevel();
+
+	if (battleNeeded > newTile.max) battleNeeded = newTile.max;
+	if (battleNeeded < newTile.min) battleNeeded = newTile.min;
+
+	areaBattles = battleTemplates[battleNeeded];
+	battleChosen = Math.round(Math.random()+areaBattles.length-2);
+	battleInfo = areaBattles[battleChosen];
+	
+	console.log("Generate enemies");
+	for(var i in battleInfo){
+		e = battleInfo[i];
+		enemies.push(new combatEntity(e,1));
+	}
+	//loads battle buttons
+	console.log("Generate heros");
+	combatHero = new combatEntity(heroData[heroSquad[0]], 0);
+	
+	combatHero.effects.push(new effect(0,"Test Power Up",0.5,3,0));
+
+	console.log("1");
+	if(heroSquad[1] != -1){
+		sideHero1 = new combatEntity(heroData[heroSquad[1]],0);
+	}
+	console.log("2");
+	if(heroSquad[2] != -1 ){
+		sideHero2 = new combatEntity(heroData[heroSquad[2]],0);
+	}
+	console.log("load gui");
+	loadBattleGui();
+
+	
+}
+function setBattleVars() {
+	combatPhase = 0;
+	combatImput = 0;
+	batteHero = 0;
+	sideHero1 = 1;
+	sideHero2 = 2;
+	enemies = [];
+	unsortedTurnOrder = [];
+	sortedTurnOrder = [];
+	rewards = [];
+	combatIDcount = 0;
+}
+class turnImput{
+	constructor(t,e,tg,m){
+		this.type = t;
+		this.entity = e;
+		this.target = tg;
+		this.spd = e.spd;
+		this.msg = m;
+	}
+}
+class combatEntity {
+	constructor(entity,team=0){
+		var mod = 0;
+		if(team==1){
+			mod = Math.round(Math.random()*4)-2;
+			mod = constrain(mod,1,50);
+		}
+		this.level = entity.level + mod;
+		this.name = entity.name;
+		this.sprite = entity.sprite;
+		this.atk = entity.Attack(mod);
+		this.def = entity.Defence(mod);
+		this.spd = entity.Speed(mod);
+		this.hp = entity.Health(mod);
+		this.hpMax = this.hp;
+		this.effects = [];
+		this.ability1 = entity.ability1;
+		this.ability2 = entity.ability2;
+		this.team = team;
+		this.tactic = entity.tactic;
+		this.xp = entity.xp;
+		this.og = entity;
+		this.abCooldown = 0;
+	}
+}
+
+

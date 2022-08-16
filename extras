@@ -1,0 +1,48 @@
+
+	//item GUI edit menu
+	if (phase == 41){
+		//display bg img
+		//display old map imgs
+		//display temp map imgs
+		//display our grid
+		for(var i = gridSize; i <= 700; i += gridSize){
+			line (0, gridSize, 700, gridSize);
+			line (gridSize, 0, gridSize, 700);
+		}
+		var grx = Math.floor( mouseX / gridSize ) * gridSize;
+		var gry = Math.floor( mouseY / gridSize ) * gridSize;
+		//creates a mouse toggle
+		if(mouseIsPressed){
+			mousePressedDown = true;
+		}
+		if(!mouseIsPressed) {
+			mousePressedDown = false;
+		}
+		//goes from edit to itemSize
+		if(editMode == 0 && mousePressedDown){
+			editMode = 1;
+			itemX = gry;
+			itemY = grx;
+		}
+		//goes from itemSize to itemDetails
+		if(editMode == 1 && mousePressedDown){
+			editMode = 2;
+			itemW = itemX - grx;
+			itemH = itemY - gry;
+			//get IMG and TYPE though a modal in editMode 2
+		}
+		if(itemMode == 0){
+			fill(100);
+			rect(grx, gry, gridSize, gridSize);
+		}
+		if(itemMode == 1){
+			fill(100);
+			//grays the grid from where you click to where the mouse  is currently
+			for(var i = itemX; i < grx; i += gridSize){
+				rect(grx, i, gridSize, gridSize);
+			}
+			for(var i = itemY; i < gry, i; i += gridSize){
+				rect(i, gry, gridSize, gridSize);
+			}
+		}
+	//if in battle

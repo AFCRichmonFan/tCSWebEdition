@@ -28,7 +28,6 @@ let sideQuests = [
 		[],
 		0,
 		1
-		)
 	),
 
 ];
@@ -885,7 +884,7 @@ let allHeros = [
 		),
 		defaultWeapon,defaultArmor,
 	),
-	new hero("Stumpy the Stump",2
+	new hero("Stumpy the Stump",2,
 		1,4,5,2,
 		0,0,
 		new ability(
@@ -956,14 +955,13 @@ tiles[5][7].objs.push(
 
 	//talking stump
 	new mapObj(200,200,100,100,11,0,'Stumpy the Stump', [ //chat chunks
-		new chatChunk (['Sup']0,0,0),
 		new chatChunk (['Welcome to The Caravae Saga Izsak!','I hope you enjoy this game!',
-			'Try to go read that signpost over there.'],0,0),
-		new chatChunk (['Way to go!.','Now you know how to read a signpost'],2),
+			'Try to go read that signpost over there.'],0,1,0),
+		new chatChunk (['Way to go!.','Now you know how to read a signpost'],2,1),
 
 	]),
 	new mapObj(400,200,50,50,11,3,'Signpost', [ //chat chunks
-		new chatChunk (['Hana Village. HERE','Forest -->'],-1,1),
+		new chatChunk (['Hana Village. HERE','Forest -->'],-1,1,1),
 	]),
 
 	new mapObj(600,100,500,50,1,[[0,0],[2,2]],
@@ -975,7 +973,7 @@ tiles[5][7].objs.push(
 tiles[4][7].objs.push(
 	new mapObj(400,200,50,50,11,0,'Grandpa Stump', [ //chat chunks
 		new chatChunk (["Why if it Isn't Izsak. Welcome!","Why don't you go try talking to Stumpy?",
-			"He may be able to help you in your adventure!"],-1,1,0,true),
+			"He may be able to help you in your adventure!"],-1,0,-1,1),
 	]),
 
 )
@@ -1261,13 +1259,16 @@ function keyReleased() {
 
 							
 							//if we have reacher a minimum point in another quest
-							if(chunkI.minimum >= sideQuests[chunkI.quest]){
+							if(chunkI.minimum <= sideQuests[chunkI.quest].step){
 								
 								//use this chunk
 								currentChunk = chunkI;
 								
 								//if this chunk gives a new sidequest, instantly use it
-								if(chunkI.unlock){
+								if(chunkI.unlock != false){
+									
+									addMenuButtons(shopOver); //display the btns
+									
 									//quit the loop
 									return;
 								}

@@ -146,7 +146,7 @@ class mapObj{
 }
 
 class chatChunk {
-	constructor(t,m, u = -1,q=0,unlock=false){
+	constructor(t,m, q=0,u = -1,unlock=false){
 		this.texts = t;
 		this.minimum = m;
 		this.quest = q;

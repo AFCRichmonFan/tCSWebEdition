@@ -645,10 +645,10 @@ function displayMenu(menuu){
 				sideQuests[quest].step ++;
 			}
 
-			if(currentChunk.unlock //does our current chunk unlock a sidequest
-				&& sideQuests[currentNPC.quest].step == -1){//and is that sidequest currently locked
+			if(currentChunk.unlock != false //does our current chunk unlock a sidequest
+				&& sideQuests[currentChunk.unlock].step == -1){//and is that sidequest currently locked
 
-					sideQuests[currentNPC.quest].step = 0; //unlock that sidequest
+					sideQuests[currentChunk.unlock].step = 0; //unlock that sidequest
 			}
 
 			//wipe out our dialouge box and close the menu
@@ -670,6 +670,7 @@ function displayMenu(menuu){
 		fill(0);
 		text(currentNPC.name,100,530);
 		text(currentChunk.texts[chat],100,570);
+		
 
 		pop();
 

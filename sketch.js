@@ -937,6 +937,13 @@ tiles[6][7].objs.push(
 	new mapObj(300,300,50,50,4,0),
 	new mapObj(100,200,50,50,2,1),
 );
+
+tiles[5][7].objs.push(
+	new mapObj(100,100,100,100,0,0),
+	new mapObj(300,300,50,50,4,0),
+	new mapObj(100,200,50,50,2,1),
+);
+
 //tiles[6][7].max = 3;
 //tiles[6][7].min = 1;
 

@@ -4,6 +4,9 @@
     <meta charset="utf-8">
 
 <?php
+
+//comment test
+
 include "../getDirectories/getDirs.php";
 searchDirectory("scriptTEST","_");
 ?>

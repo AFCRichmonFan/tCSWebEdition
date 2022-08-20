@@ -6,6 +6,9 @@
 <?php
 
 //comment test
+//second comment test
+//
+
 
 include "../getDirectories/getDirs.php";
 searchDirectory("scriptTEST","_");

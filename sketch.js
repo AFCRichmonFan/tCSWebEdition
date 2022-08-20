@@ -1,6 +1,8 @@
 //Github repo officially active!
 //Lets do this!
 
+//adding a comment to test this out!
+
 let playerImageRot = 0;
 let currentNPC;
 let chat = 0;

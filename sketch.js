@@ -3,6 +3,8 @@
 
 //adding a comment to test this out!
 
+//alt 
+
 let playerImageRot = 0;
 let currentNPC;
 let chat = 0;

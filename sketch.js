@@ -1,6 +1,36 @@
 //Github repo officially active!
 //Lets do this!
 
+//
+//TODO add every item
+//
+
+let objectToAdd = {
+	x: 0,
+	y: 0,
+	h: 0,
+	y: 0,
+	t: 0,
+	s: 0,
+	n: '',
+	q: []
+
+}
+
+let itemData = [
+	["Fabric",0],
+	["Hide",0],
+	["Earwax",0],
+	["Bat Wing",0],
+	["Rock",0],
+	["Scrap Metal",0],
+	["Goblin Tooth",0],
+]
+
+let rewardQuest;
+
+let editDrag = false;
+
 let playerImageRot = 0;
 let currentNPC;
 let chat = 0;
@@ -22,11 +52,11 @@ let sideQuests = [
 		'Recruit Stumpy the Stump',
 		[
 			'Talk to Stumpy',
-			'Read the signpost',
-			'Report back to Stumpy'
+			//'Read the signpost',
+			//'Report back to Stumpy'
 		],
-		[],
-		0,
+		[1,1,2,2,3],
+		10000000,
 		1
 	),
 
@@ -39,6 +69,9 @@ let storyStep = 0;
 var wpnSwapType = 0;
 
 var Rarety = 0;
+
+let startX;
+let starty;
 
 let catalysts = [-1,-1,-1,-1,-1];
 let catalystRares = [0,0,0,0,0];
@@ -59,6 +92,7 @@ let itemTYPE = 0;
 
 let editMode = 0;
 let gridSize = 25;
+let gridAmount = 700 / gridSize;
 
 //tsfunc();
 
@@ -824,14 +858,6 @@ let heroData = [
 				new chunk(2, 6, 2, 0.5)
 			]
 		),
-		new ability(
-			"Flare Up",
-			"Engulfs your armor in flames. You have a 75% chacne to enflct BRN when hit for 2 turns.",
-			0,
-			[
-				new chunk(2, 15, 2, 0.75),
-			]
-		),
 		defaultWeapon,defaultArmor,
 	),
 	new hero("Mothi",1,
@@ -843,15 +869,6 @@ let heroData = [
                         1,
                         [
                                 new chunk(6, 3, 2, 2, 0.5),
-                        ]
-                ),
-		new ability(
-                        "Bide",
-                        "Gives you 300% ATK for one turn, and – 50% DEF for 2 turns ",
-                        0,
-                        [
-                                new chunk(2, 5, 1, 3),
-                                new chunk(2, 6, 2, -0.5),
                         ]
                 ),
 		defaultWeapon,defaultArmor,
@@ -887,16 +904,6 @@ let allHeros = [
 	new hero("Stumpy the Stump",2,
 		1,4,5,2,
 		0,0,
-		new ability(
-                        "Goblin Trickery",
-                        "Utilize goblin tricks to help your team m0ove quickly."
-				+ "Reduces the enemy team's SPD by 25%, while increasing the hero team's SPD by 25%",
-                        4,
-                        [
-                                new chunk(4, 7, 2, .25),
-                                new chunk(5, 7, 2, -.25)
-                        ]
-		),
 		new ability(
                         "Goblin Trickery",
                         "Utilize goblin tricks to help your team m0ove quickly."
@@ -957,7 +964,7 @@ tiles[5][7].objs.push(
 	new mapObj(200,200,100,100,11,0,'Stumpy the Stump', [ //chat chunks
 		new chatChunk (['Welcome to The Caravae Saga Izsak!','I hope you enjoy this game!',
 			'Try to go read that signpost over there.'],0,1,0),
-		new chatChunk (['Way to go!.','Now you know how to read a signpost'],2,1),
+		new chatChunk (['Way to go!.','Now you know how to read a signpost'],2,1,2),
 
 	]),
 	new mapObj(400,200,50,50,11,3,'Signpost', [ //chat chunks
@@ -1026,8 +1033,8 @@ cy = 0;
 
 
 //overworld map positions
-mx = 19;
-my = 19;
+mx = 4;
+my = 7;
 
 
 
@@ -1455,14 +1462,14 @@ if(phase == 1){
 
 				case 4:
 					//combat ability 2
-					abUsed = 1;
+					/*abUsed = 1;
 					if(combatHero.ab2Cool == 0){
 						Ability = combatHero.ability2;
 						combatImput = 3;
 						combatPhase = 1;
 						targetType = Ability.targetType;
 
-					}
+					}*/
 	
 					break;
 				case 6:
@@ -2167,7 +2174,6 @@ if(phase == 1){
 
 	if(menu > 0){
 		displayMenu(menu);
-		detectMenuImput(menu);
 
 		if((4 >= menu && menu <= 1) && bc([1,2,3,4])){
 			//clicks an inv nav btn
@@ -2175,7 +2181,6 @@ if(phase == 1){
 			addMenuButtons(imput);
 			text("Glam Coins: " + glamCoins, 100,500);
 			console.log('display item');
-			menu = imput; //eh, works now *shrug*
 			console.log(menu);
 
 		}
@@ -2425,10 +2430,74 @@ if(phase == 1){
 	//rendering
 	image(mapBGImages[newTile.bg],0,0,700,700);
 
+	loadMapImgs();
 
+	if(menu == 0){
+	for(var i = 0; i < gridAmount; i ++){
+		
+		//horizontal lines
+		line(0,i*gridSize,700,i*gridSize);
+			
+		for(var f = 0; f < gridAmount; f ++){
+			//verticl lines
+			line(f*gridSize,0,f*gridSize,700);
+
+		}
+	}
+
+	//create mouse cursor
+	push();
+
+	fill(51, 204, 255);
+	
+	if(editDrag){
+		fill(0, 102, 255);
+
+		var currentX = gridSize * Math.ceil( mouseX / gridSize );
+		if(currentX > startX) var currentX = gridSize * Math.floor( mouseX / gridSize );
+		
+		var currentY = gridSize * Math.ceil( mouseY / gridSize );
+		//if(currentY < startY) var currentY = gridSize * Math.floor( mouseY / gridSize );
+
+
+		rect(startX, startY, currentX - startX, currentY - startY);
+	}
+
+	rect(Math.floor(mouseX / gridSize) * gridSize,Math.floor(mouseY / gridSize) * gridSize,gridSize,gridSize);
+
+	pop();
+	} else {
+		displayMenu(menu);
+	}
 
 }
 
+}
+
+function mousePressed(){
+	if(phase == 5){//in editor mode
+		if(!editDrag) { //start dragging
+			editDrag = true;
+
+			startX = Math.floor( mouseX / gridSize ) * gridSize;
+			startY = Math.floor( mouseY / gridSize ) * gridSize;
+		} else { //add a new object
+			
+			var currentX = gridSize * Math.ceil( mouseX / gridSize );
+			//if(currentX < startX) var currentX = gridSize * Math.floor( mouseX / gridSize );
+		
+			var currentY = gridSize * Math.ceil( mouseY / gridSize );
+			//if(currentY < startY) var currentY = gridSize * Math.floor( mouseY / gridSize );
+			
+			objectToAdd.x = startX;
+			objectToAdd.y = startY;
+			objectToAdd.w = currentX - startX;
+			objectToAdd.h = currentY - startY;
+
+			menu = 20;
+			addMenuButtons(20);
+		}
+	}
 }
 
 var player = (x,y,r) => {

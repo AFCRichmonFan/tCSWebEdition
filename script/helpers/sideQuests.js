@@ -10,7 +10,11 @@ class quest  {
 	}
 
 	complete () { //returns true if the quest is compleat, or false if it isn't
-		if(this.step = this.objecetives.length - 1) return true;
+		if(this.step == this.objectives.length) {
+			menu = 13;
+			rewardQuest = this;
+			return true;
+		}
 		return false;
 	}
 

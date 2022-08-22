@@ -58,7 +58,17 @@ function detectMenuImput(menuu){
 				addMenuButtons(menu);
 			}
 		}
-	switch (menuu){
+	switch (menu){
+
+		case 20:
+
+			console.log(imput);
+			if(imput == -1){
+				menu = 0;
+				editDrag = false;
+			}
+
+			break;
 
 		case 12:
 
@@ -76,6 +86,41 @@ function detectMenuImput(menuu){
 	
 			if(imput == 5) {
 				chat ++;
+		
+				//if our current ms
+				if(chat == currentChunk.texts.length){
+			//wipe out our dialouge box and close the menu
+			clearButtons();
+			menu = 0;
+			w = true;
+			chat = 0;
+			itemModal.toggle = false;
+			
+				//quick refrence
+				quest = currentChunk.quest;
+
+			//does our current chunk move a specific sidequest forward?
+			if(currentChunk.up == sideQuests[quest].step &&
+				sideQuests[quest].step >= 0 //and our sidequest is unlocked
+			) {
+				//move that quest up a step
+				sideQuests[quest].step ++;
+				console.log('progress quest!');
+				sideQuests[quest].complete();
+				addMenuButtons(menu);
+
+			}
+
+			if(currentChunk.unlock != false //does our current chunk unlock a sidequest
+				&& sideQuests[currentChunk.unlock].step == -1){//and is that sidequest currently locked
+
+					sideQuests[currentChunk.unlock].step = 0; //unlock that sidequest
+			}
+
+
+
+			return;
+		}
 
 				addMenuButtons(menu);
 			}
@@ -410,12 +455,56 @@ function addMenuButtons (menuu){
 
 	switch (menuu){
 
+		case 20:
+		
+			Buttons.push(new Button(10,10,50,50,-1,0,'Cancel',true));
+			
+			Buttons.push(new Button(100,100,100,100,1,0,'Normal Object',true));
+
+			break;
+
+		case 13:
+				Buttons.push(new Button(570,580,50,50,5,0));
+
+		
+				if(rewardQuest.glamCoins > 0){
+				
+					console.log('reward some coins');
+
+					glamCoins += rewardQuest.glamCoins;
+				}
+
+				if(rewardQuest.rewards.length > 0){
+
+					console.log('reward some items');
+				}	
+
+				if(rewardQuest.hero != undefined){
+					console.log('reward a new hero');
+
+					heroData.push(allHeros[rewardQuest.hero]);
+				}
+
+			break;
+
 		case 12:
 
 
 			for(var i in sideQuests){
 				if(sideQuests[i].step >= 0) {
-				Buttons.push(new Button(100 + 110*i,100,100,100,15,0,sideQuests[i].title,true,'','',JSON.parse(i)+1));
+
+					var disc = sideQuests[i].objectives[sideQuests[i].step];
+					var type = 15;
+
+					if(sideQuests[i].step >= sideQuests[i].objectives.length - 1){
+						var disc = 'DONE';
+						var type = 0;
+						
+					}
+
+				Buttons.push(new Button(100 + 110*i,100,100,100,type,0,sideQuests[i].title,
+					true,disc,
+					'',JSON.parse(i)+1));
 				}
 			}
 
@@ -626,41 +715,33 @@ function addMenuButtons (menuu){
 }
 
 function displayMenu(menuu){
+		detectMenuImput(menu);
 	//generic menu data
 	
 	fill( 244, 164,  96 );
 
+	
+	if(menu == 13){
+		push();
+		translate(70,450);
+		rect(0,0,580,200,15);
+
+		textSize(30);
+		fill(0);
+
+		text('Quest ' + 'questname' + ' completed!', 20,40);
+
+		translate(20,80);
+
+		text('Items', 0,0);
+		text('Gold', 200,0);
+		text('Heros', 400,0);
+
+			pop();
+
+	} else 
+
 	if(menu == 11){
-		//if our current msg is the last msg
-		if(chat == currentChunk.texts.length){
-			
-			//quick refrence
-			quest = currentChunk.quest;
-
-			//does our current chunk move a specific sidequest forward?
-			if(currentChunk.up == sideQuests[quest].step &&
-				sideQuests[quest].step >= 0 //and our sidequest is unlocked
-			) {
-				//move that quest up a step
-				sideQuests[quest].step ++;
-			}
-
-			if(currentChunk.unlock != false //does our current chunk unlock a sidequest
-				&& sideQuests[currentChunk.unlock].step == -1){//and is that sidequest currently locked
-
-					sideQuests[currentChunk.unlock].step = 0; //unlock that sidequest
-			}
-
-			//wipe out our dialouge box and close the menu
-			clearButtons();
-			menu = 0;
-			w = true;
-			chat = 0;
-			itemModal.toggle = false;
-
-
-			return;
-		}
 
 		rect(80,500,560,150,15);
 	

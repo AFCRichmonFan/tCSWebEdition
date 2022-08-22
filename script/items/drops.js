@@ -1,20 +1,5 @@
 //truly the master item list for the game!
 
-//
-//TODO add every item
-//
-var itemData = [
-	["Fabric",0],
-	["Hide",0],
-	["Earwax",0],
-	["Bat Wing",0],
-	["Rock",0],
-	["Scrap Metal",0],
-	["Goblin Tooth",0],
-]
-
-console.log(itemData[0][0]);
-
 function dropLoot () {
 	console.log("dropping loot for x enemies: " + enemies.length);
 	for(var i in enemies){

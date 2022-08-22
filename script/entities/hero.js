@@ -1,6 +1,6 @@
 
 class hero{
-	constructor(name,level,atk,def,spd,hp,sprite,overSprites,ability1,ability2,wpn,ar){
+	constructor(name,level,atk,def,spd,hp,sprite,overSprites,ability1,wpn,ar){
 		this.name=name;
 		this.level = level;
 		this.atk=atk;
@@ -12,7 +12,6 @@ class hero{
 		this.sprite=sprite;
 		this.overSprites=overSprites;
 		this.ability1=ability1;
-		this.ability2=ability2;
 		this.wpn=wpn;
 		this.ar=ar;
 	}

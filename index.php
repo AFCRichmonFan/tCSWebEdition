@@ -4,8 +4,16 @@
     <meta charset="utf-8">
 
 <?php
+<<<<<<< HEAD
 //include "../getDirectories/getDirs.php";
 //searchDirectory("scriptTEST","_");
+=======
+
+//comment test
+
+include "../getDirectories/getDirs.php";
+searchDirectory("scriptTEST","_");
+>>>>>>> b0afadc355518f4ce3d7fc1cf8a37e49005c8ead
 ?>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.6.0/p5.js"></script>

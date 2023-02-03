@@ -1003,7 +1003,54 @@ var Buttons = [];
 
 
 
+<<<<<<< HEAD
 var tiles = [];
+=======
+tiles[6][7].objs.push(
+	new mapObj(100,100,100,100,0,0),
+	new mapObj(300,300,50,50,4,0),
+	new mapObj(100,200,50,50,2,1),
+);
+
+tiles[5][7].objs.push(
+	new mapObj(100,100,100,100,0,0),
+	new mapObj(300,300,50,50,4,0),
+	new mapObj(100,200,50,50,2,1),
+);
+
+//tiles[6][7].max = 3;
+//tiles[6][7].min = 1;
+
+tiles[5][7].objs.push(
+	//blacksmith
+	new mapObj(25,25,150,150,0,2),
+	new mapObj(25,160,20,150,4,2),
+	
+	//merchant
+	new mapObj(525,25,150,150,0,2),
+	new mapObj(525,160,20,150,5,2),
+
+	//wizards
+	new mapObj(525,525,20,150,6,3),
+	new mapObj(525,525,150,150,6,3),
+
+	//talking stump
+	new mapObj(200,200,100,100,11,0,'Stumpy the Stump', [ //chat chunks
+		new chatChunk (['Welcome to The Caravae Saga Izsak!','I hope you enjoy this game!',
+			'Try to go read that signpost over there.'],0,1,0),
+		new chatChunk (['Way to go!.','Now you know how to read a signpost'],2,1),
+
+	]),
+	new mapObj(400,200,50,50,11,3,'Signpost', [ //chat chunks
+		new chatChunk (['Hana Village. HERE','Forest -->'],-1,1,1),
+	]),
+
+	new mapObj(600,100,500,50,1,[[0,0],[2,2]],
+		2)
+
+	
+);
+>>>>>>> b0afadc355518f4ce3d7fc1cf8a37e49005c8ead
 
 loadMapBorders();
 

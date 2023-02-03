@@ -17,6 +17,10 @@ function processButtons(){
 			}
 		}
 
+		else if(menu == 21 && phase == 5){
+			image(mapImages[btn.s - 1].img[0],btn.x,btn.y,btn.w,btn.h);
+
+		}
 
 		//some code for the battle
 		else if (phase == 2){
@@ -63,6 +67,17 @@ function btnClicks(){
 			if(menuTab != 101) return 0;
 
 		}
+	
+		if(btn.title == 'Delete'){
+			actionForEditor = 0;
+		} else if(btn.title == 'Left <--'){
+			actionForEditor = 1;
+
+		}  else if(btn.title == 'Right -->'){
+			actionForEditor = 2;
+		
+		}
+
 		if(menu == 7 && !showCat){
 			if(btn.t == 51) return btn.text3;
 			if(btn.t == 52) return btn.text3;
@@ -78,6 +93,11 @@ function btnClicks(){
 			return btn.text3;
 
 		}
+	
+		if(menu == 21 && phase == 5){
+			return btn.s;
+		}
+
 		else if(btn.t == 15) return btn.text3;
 		else if (btn.t == 51) {wpnSwap = btn.text3; return btn.t;}
 		else if (btn.t == 52) {wpnSwap = btn.text3; return btn.t;}
@@ -97,6 +117,7 @@ function buttonHover(over){
 	   && mouseY > over.y && mouseY < over.y + over.h
 	){
 	//check if y is between
+		canDrag = false;
 		return true;
 	} else {return false;}
 }

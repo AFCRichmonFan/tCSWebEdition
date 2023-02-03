@@ -8,13 +8,20 @@ function dropLoot () {
 			var chance = Math.random()*100;
 			if(chance < dropTry.chance){
 				console.log("dropped loot#: " + dropTry.itemID);
-				rewards.push(new item(dropTry.itemID,0,dropTry.name,0));
+	
+				if(dropTry.item == 'item'){
+					rewards.push(new item(dropTry.itemID,0,itemData[dropTry.itemID][0],0));
+				} else if (dropTry.type == 'weapon') {
+					rewards.push(item);
+				}
+	
 			}
 
 		}
 	}
 	console.log(rewards);
 	for(var i in rewards){
+		var itemr = rewards[i];
 		var added = false;
 		for(var f in inventory){
 			if(inventory[f].enchantment == undefined && rewards[i].id == inventory[f].id){
@@ -24,7 +31,21 @@ function dropLoot () {
 		}
 		if(!added){
 			console.log(rewards[i].id);
-			inventory.push(new item(rewards[i].id,itemData[rewards[i].id][1],itemData[rewards[i].id][0],1));
+
+			if(typeOf(itemr != 'item')){
+				inventory.push(itemr);
+			}
+
+				/*
+			inventory.push(new item(
+				
+				rewards[i].id, //id
+				//'new item',
+				itemData[rewards[i].id][1], //name
+				itemData[rewards[i].id][0], //type
+				1 //rarety
+			));
+			*/
 		}
 	}
 
@@ -34,10 +55,10 @@ function dropLoot () {
 }
 
 class dropRate{
-	constructor(id,c,r,n="Item"){
+	constructor(id,c,it='item'){
 		this.itemID = id;
 		this.chance = c;
-		this.name = n;
-		this.rarety = r;
+		this.item = it;
+		//this.type = ty;
 	}
 }

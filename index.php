@@ -4,8 +4,8 @@
     <meta charset="utf-8">
 
 <?php
-include "../getDirectories/getDirs.php";
-searchDirectory("scriptTEST","_");
+//include "../getDirectories/getDirs.php";
+//searchDirectory("scriptTEST","_");
 ?>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/0.6.0/p5.js"></script>
@@ -14,6 +14,7 @@ searchDirectory("scriptTEST","_");
     <script src="script/items.js"></script>
     <script src="script/map.js"></script>
     <script src="script/menu.js"></script>
+    <script src="script/addObjs.js"></script>
     
 	<script src="script/entities/hero.js"></script> 
 	<script src="script/entities/enemy.js"></script> 

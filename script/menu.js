@@ -51,6 +51,33 @@ class saveDataArray {
 	}
 }
 
+function saveCheck () {
+	if(localStorage.getItem('saveData') == null){
+		localStorage.setItem('saveData', JSON.stringify(new saveDataArray()));
+	}
+	
+}
+
+class gameSave {
+	constructor(){
+		this.heros = heroData;
+
+		this.items = inventory;
+		this.saveLocation = [[300,300],[4,7]];
+		this.quests = [];
+
+		for(var i in sideQuests){
+			this.quests.push(sideQuests[i].step);
+		}
+	}
+
+	load () {
+		console.log('load up your save!');
+	}
+
+}
+
+
 function detectMenuImput(menuu){
 		if(menu < 5 && menu >0){
 			if(imput < 5 && imput > 0){
@@ -59,13 +86,132 @@ function detectMenuImput(menuu){
 			}
 		}
 	switch (menu){
+		
+		case 9:
+
+			if(imput > 1){
+				data = localStorage.getItem('saveData');
+				data = JSON.parse(data);
+
+				data = data.saves[imput - 2];
+
+				heroData = []
+
+				for(var i in data.heros){
+					heroData.push(new hero(data.heros[i]));
+				}
+
+				inventory = data.items;
+
+				for(var i in data.quests){
+					sideQuests[i].step = data.quests[i];
+				}
+
+				mx = data.saveLocation[1][0];
+				my = data.saveLocation[1][1];
+				
+				x = data.saveLocation[0][0];
+				y = data.saveLocation[0][1];
+
+				menu = 0;
+				clearButtons();
+
+			}
+
+			break;
+
+		case 10:
+
+			if(imput == 1){
+				saveCheck();
+
+				data = localStorage.getItem('saveData');
+				data = JSON.parse(data);
+
+				data.saves.push(new gameSave);
+
+				localStorage.setItem('saveData', JSON.stringify(data));
+				menu = 0;
+
+				clearButtons();
+			}
+			if(imput > 1){
+				data = localStorage.getItem('saveData');
+				data = JSON.parse(data);
+
+				data.saves[imput] = new GameSave;
+				
+				localStorage.setItem('saveData', JSON.stringify(data));
+				
+				menu = 0;
+				clearButtons();
+				
+			}
+
+			break;
+
+
+		case 13:
+
+			if(imput == 5){
+				menu = 0;
+				clearButtons();
+			}
+
+			break;
+
+		case 21:
+			if(imput > 0){
+				objectToAdd.s = imput - 1;
+
+				//if we are in pen mode config
+				if(editPenMode == 1){
+		
+					//set to normal pen mode
+					editPenMode = 2;
+
+					menu = 0;
+					addMenuButtons(22);
+
+					//quit
+					return;
+				}
+
+				newObjects.push(new mapObj(
+					objectToAdd.x,
+					objectToAdd.y,
+					objectToAdd.h,
+					objectToAdd.w,
+					
+					objectToAdd.t,
+					objectToAdd.s,
+					[mx,my]
+
+				));
+
+				addMenuButtons(22);
+				menu = 0;
+
+				editDrag = false;
+			}
+
+			break;
 
 		case 20:
 
 			console.log(imput);
 			if(imput == -1){
 				menu = 0;
+				clearButtons();
+				addMenuButtons(22);
 				editDrag = false;
+			}
+
+			if(imput > 0){
+				objectToAdd.t = imput;
+				if(imput == 99) objectToAdd.t = 0;
+				menu = 21;
+				addMenuButtons(menu);
 			}
 
 			break;
@@ -223,15 +369,27 @@ function detectMenuImput(menuu){
 				}
 			}
 			break;
+		case 25: //play menu
+
+			if(imput == 98){
+				menu = 9;
+				addMenuButtons(menu);
+			}
+			if(imput == 99){
+				menu = 10;
+				addMenuButtons(menu);
+			}
 
 		case 4: //settings
 
 			if(imput == 98){
 				menu = 9;
-
 				addMenuButtons(menu);
 			}
-
+			if(imput == 99){
+				menu = 10;
+				addMenuButtons(menu);
+			}
 			break;
 
 		case 5:
@@ -447,6 +605,7 @@ function addMenuButtons (menuu){
 	
 	if(menuu < 5 && menuu >0){
 		console.log('main inv');
+
 		Buttons.push(new Button(55,25,105,60,1, 101,"Party",false));
 		Buttons.push(new Button(155,25,235,60,2,102,"Inventory",false));
 		Buttons.push(new Button(375,25,125,60,3,103,"Map",false));
@@ -455,16 +614,104 @@ function addMenuButtons (menuu){
 
 	switch (menuu){
 
+
+		case 24:
+
+			for(var i in roasters){
+				console.log(roasters[i]);
+				Buttons.push(new Button( 15,25 + 45 * i,40,40,1,0,'A Roaster',true));
+				
+			}
+
+			if(roasterPreview > -1){
+				push();
+
+				textSize(25);
+
+				loadMapImgs();
+
+				text("Map tile Roaster", 500,30);
+
+				for(var i in roasters[newTile.roaster]){
+					enemy = roasters[newTile.roaster][i];
+
+					translate(0, 30);
+
+		text(enemy.name,500,60);
+	}
+	
+				
+			}
+
+			break;
+
+		case 22:
+			
+			Buttons.push(new Button( 15,25,40,40,-1,0,'Print to Console',true));
+			Buttons.push(new Button( 15,75,40,40,-2,0,'Paint Mode Configuration',true));
+			Buttons.push(new Button( 15,125,40,40,-3,0,'Drag + Drop Mode',true));
+			Buttons.push(new Button( 15,175,40,40,-4,0,'Display Delete Buttons',true));
+			Buttons.push(new Button( 15,225,40,40,-5,0,'Hide Delete Buttons',true));
+			Buttons.push(new Button( 15,275,40,40,-6,0,'Edit Background',true));
+			Buttons.push(new Button( 15,325,40,40,-7,0,'Edit Soundtrack',true));
+			Buttons.push(new Button( 15,375,40,40,-8,0,'Change Tile Roaster',true));
+
+			console.log('buttons for editor');
+
+			if(!hideDeleteBtns){
+			for(var i in newObjects){
+
+				var o = newObjects[i];
+
+				if(o.name[0] == mx && o.name[1] == my){
+					Buttons.push(new Button (o.x,o.y,25,25,JSON.parse(i) + 1,0,'Delete',true));
+					Buttons.push(new Button (o.x + 30,o.y,25,25,JSON.parse(i) + 1,0,'Left <--',true));
+					Buttons.push(new Button (o.x + 60,o.y,25,25,JSON.parse(i) + 1,0,'Right -->',true));
+				}
+			}
+			}
+
+
+
+			break;
+	
+		case 21:
+
+			var x = 0;
+			var y = 0;
+
+			for(var i in mapImages){
+				Buttons.push(new Button(20 + 60 * y,20 + 60 * x,50,50,1,JSON.parse(i) + 1,'',false));
+
+				x ++;
+
+				if (x > 10){
+					x = 0;
+					y ++;
+				}
+			}
+
+			break;
+
+
 		case 20:
 		
 			Buttons.push(new Button(10,10,50,50,-1,0,'Cancel',true));
 			
-			Buttons.push(new Button(100,100,100,100,1,0,'Normal Object',true));
+			Buttons.push(new Button(100,110,100,100,1,0,'Normal Object',true));
+			Buttons.push(new Button(100,220,100,100,4,0,'Blacksmith',true));
+			Buttons.push(new Button(100,330,100,100,5,0,'Merchant',true));
+			Buttons.push(new Button(100,440,100,100,6,0,'Wizard',true));
+			Buttons.push(new Button(100,550,100,100,11,0,'NPC',true));
+			
+			//2nd row
+			Buttons.push(new Button(210,110,100,100,2,0,'Ememy',true));
+			Buttons.push(new Button(210,220,100,100,99,0,'Background Obj',true));
 
 			break;
 
 		case 13:
-				Buttons.push(new Button(570,580,50,50,5,0));
+				Buttons.push(new Button(570,580,50,50,5,0,'close',true));
 
 		
 				if(rewardQuest.glamCoins > 0){
@@ -588,10 +835,11 @@ function addMenuButtons (menuu){
 
 			break;
 
-		case 4:
+
+		case 25:
 
 			Buttons.push( new Button(100,200,80,50,98,0,"Load Save",true));
-			Buttons.push( new Button(200,200,80,50,99,0,"Save Game",true));
+			Buttons.push( new Button(200,200,80,50,99,0,"New Game",true));
 
 			break;
 
@@ -696,17 +944,42 @@ function addMenuButtons (menuu){
 
 		case 9: //load game save
 			
-			var saveData = localStorage.getItem('saveData');
-			
-			saveData = JSON.parse( saveData );
-			
-			console.log(saveData);
+			var data = localStorage.getItem('saveData');
+			data = JSON.parse( data );
+
+			console.log(data);	
+
+			if(data == null){
+				console.log("sorry, no save data was found");
+
+				return;
+			}		
+
+			for(var i in data.saves){
+				Buttons.push(new Button(300,50+80+( 80 * i),200,75, 2 + JSON.parse(i),0,'Old Save \n Izsak\s Level: '+
+					data.saves[i].heros[0].level+'',true ));
+			}
 
 			break;
 
 
 		case 10: //save game
 
+			var currentData = new gameSave();
+
+			
+			var oldData = localStorage.getItem('saveData');
+			console.log(data);
+			
+			Buttons.push(new Button(300,50+80+( 80 * 0),200,75, 1,0,'New Save',true ));
+			if(data != undefined){
+				data = JSON.parse( data );
+				for(var i in data.saves){
+					Buttons.push(new Button(300,50+80+( 80 * i),200,75, 2 + JSON.parse(i),0,'Old Save',true ));
+				}
+			}
+
+			
 
 			break;
 
@@ -729,13 +1002,33 @@ function displayMenu(menuu){
 		textSize(30);
 		fill(0);
 
-		text('Quest ' + 'questname' + ' completed!', 20,40);
+		text('Quest ' + rewardQuest.title + ' completed!', 20,40);
 
 		translate(20,80);
 
 		text('Items', 0,0);
+		if(rewardQuest.rewards.length > 0){
+			
+		} else {
+			text('None', 0,50);
+		}
+		
+
 		text('Gold', 200,0);
+		text(rewardQuest.glamCoins, 200,50);
+		
 		text('Heros', 400,0);
+		if(rewardQuest.hero != undefined){
+		push();
+
+			textSize(10);
+			text(allHeros[rewardQuest.hero].name, 400,50);
+
+		pop();
+			
+		} else {
+			text('None', 400,50);
+		}
 
 			pop();
 
@@ -756,8 +1049,9 @@ function displayMenu(menuu){
 		pop();
 
 	} else {
-
-		rect(20,20,660,660,15);
+		if(phase != 1){
+			rect(20,20,660,660,15);
+		}
 	}
 
 	processButtons();
@@ -813,6 +1107,36 @@ function displayMenu(menuu){
 			//items inventory
 
 			itemModal.display();
+
+			break;
+		case 3:
+			
+			push();
+
+			translate(100,100);
+
+			fill(255);
+
+			rect(0,0,493,493);
+
+			fill(20,200,20,0);
+
+			for(var i = 0; i < 17; i ++){
+
+
+				for(var f = 0; f < 17; f ++){
+
+					image(mapBGImages[tiles[i][f].bg],0 + 29 * i, 0 + 29 * f, 29, 29);
+
+					rect(0 + 29 * i,0 + 29 * f,29,29);
+				}
+			}
+
+			fill(20,20,200,50);
+
+			rect(0 + 29 * mx,0 + 29 * my,29,29);
+
+			pop();
 
 			break;
 		case 22:

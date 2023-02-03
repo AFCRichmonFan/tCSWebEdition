@@ -1,6 +1,17 @@
+function pick (max){
+	var roll =Math.round(Math.random() * max);
+
+	console.log('picking enemy. Got ' + roll);
+
+	return roll;
+}
+
 
 //sets up battle varaibles based on mx+my
 function generateBattle(){
+	xVelo = 0;
+	yVelo = 0;
+
 	setBattleVars();
 	
 	hero = heroData[heroSquad[0]];
@@ -12,29 +23,28 @@ function generateBattle(){
 	soundSystem.RESTART('Battle');
 
 	//chooses battle out of the random ones avalable
-	var battleNeeded = calculatePartyLevel();
+	battleNeeded = calculatePartyLevel();
 
+	//confines battle level to tile's min/max
 	if (battleNeeded > newTile.max) battleNeeded = newTile.max;
 	if (battleNeeded < newTile.min) battleNeeded = newTile.min;
 
-	var areaBattles = battleTemplates[battleNeeded-1];
-	
-	if(areaBattles == undefined){
-		/*while(areaBattles = undefined){
-			var i = 0;
-			areaBattles = battleTemplates[battleNeeded-1-i];
-			i++;
-		}*/
-		areaBattles = battleTemplates[1];
-	}
+	var roaster = roasters[newTile.roaster];
 
-	battleChosen = Math.round(Math.random()*(areaBattles.length-1));
-	battleInfo = areaBattles[battleChosen];
-	
-	for(var i in battleInfo){
-		e = battleInfo[i];
-		enemies.push(new combatEntity(e,1));
+	//add a single enemy
+	enemies.push(new combatEntity( roaster[pick(roaster.length - 1)],1));
+
+
+	if(Math.random() < 0.5){
+		//add a second enemy
+		enemies.push(new combatEntity( roaster[pick(roaster.length - 1)],1));
+		
+		if(Math.random() < 0.5){
+			//add a third enemy
+			enemies.push(new combatEntity( roaster[pick(roaster.length - 1)],1));
+		}
 	}
+	console.log(enemies);
 
 	combatHero = new combatEntity(heroData[heroSquad[0]], 0);
 	
@@ -86,12 +96,13 @@ class combatEntity {
 	constructor(entity,team=0){
 		var mod = 0;
 		if(team==1){
-			mod = Math.round(Math.random()*4)-2;
+			mod = Math.round(Math.random() * 3) - 2;
 			mod = constrain(mod,0,51);
 		}
-		this.level = entity.level + mod;
+		this.level =  battleNeeded + mod;
 		this.name = entity.name;
 		this.sprite = entity.sprite;
+		this.tick = 0;
 		this.atk = entity.Attack(mod);
 		this.def = entity.Defence(mod);
 		this.spd = entity.Speed(mod);

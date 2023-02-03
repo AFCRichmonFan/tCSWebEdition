@@ -1,4 +1,5 @@
 
+
 class enemy{
 	constructor(
 		n,sp,//visuals
@@ -9,10 +10,10 @@ class enemy{
 	){
 		this.name = n;
 		this.sprite = sp;
-		this.atk= a;
-		this.def = d;
-		this.hp = h;
-		this.spd = s;
+		this.atk= a / eb;
+		this.def = d / eb;
+		this.hp = h / eb;
+		this.spd = s / eb;
 		this.drops=drops;
 		this.level = l;
 		this.tactic = tc;
@@ -23,21 +24,21 @@ class enemy{
 	}
 	Attack(mod=0){
 		return Math.round(
-			this.atk * 3 + 
+			this.atk * 2 + 
 			(this.level+mod)*4
 		);
 	}
 	Defence(mod=0){
 		return Math.round(
-			this.def * 3 + 
+			this.def * 2 + 
 			(this.level+mod)*4 
 		);
 	}
 	Speed(mod=0,m=0){
-		return this.spd * 4 + ((this.level+mod));
+		return this.spd * 3 + ((this.level+mod));
 	}
 	Health(mod=0,m=0){
-		return 5 * this.hp * this.level;
+		return 4 * this.hp * this.level;
 	}
 }
 

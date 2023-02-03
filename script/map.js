@@ -1,14 +1,35 @@
 
 //loads imgs for overworld tiles when moves to a new tile
 function loadMapImgs(){
-			for (var q in newTile.objs){
-				var obj = newTile.objs[q];
-					if(newTile.objs[q].t == 3){
+
+	if(phase == 5 && newObjects.length != 0) {
+
+	var things = [];
+
+	for(var i in newObjects){
+		o = newObjects[i];
+
+		if(o.name[0] == mx && o.name[1] == my){
+			things.push(o);
+		}
+	}
+
+	var objs = newTile.objs.concat(things); 
+
+	} else {
+		var objs = newTile.objs;
+	}
+			for (var q in objs){
+				var obj = objs[q];
+				push();
+				noStroke();
+					if(objs.t == 3){
 						fill(200,20,20);
 					} else {
 						fill(20,200,20);
 					}
-                			rect(obj.x, obj.y, obj.w, obj.h);
+                			//rect(obj.x, obj.y, obj.w, obj.h);
+				pop();
 					if(obj.t == 4) {
 					} else {
 						var ig;
@@ -23,10 +44,20 @@ function loadMapImgs(){
 						} else {
 							ig = obj.s
 						}
-                				image(mapImages[ig].img[
+						push();
+
+						imageMode(CENTER);
+
+						translate(obj.x + obj.w / 2,obj.y + obj.h / 2);
+
+						rotate(obj.r);
+                				
+						image(mapImages[ig].img[
 							Math.floor(obj.tick)
 							
-						],obj.x,obj.y,obj.w,obj.h);
+						],0,0,obj.w,obj.h);
+
+						pop();
 						
 						//detect an animated obj
 						var img = mapImages[ig];
@@ -67,10 +98,12 @@ try{
         }}catch{};
 }
 
+var buffer = 10;
+
 //cheks if player its something in ovewrworld
-function colision(over){
-	if(cx > over.x && cx < over.x+over.w
-	   && cy > over.y && cy < over.y + over.h
+function colision(over,c){
+	if(c.x > over.x&& c.x < over.x+over.w
+	   && c.y > over.y&& c.y < over.y + over.h
 	){
 	//check if y is between
 		return true;
@@ -99,7 +132,7 @@ function loadMapBorders(){
 for(var i = 0; i < 22; i ++){
 	tiles.push(row = []);
 	for(var f = 0; f < 22; f ++) {
-		tiles[i].push(new mapTile('Forest',0,[],1,50));
+		tiles[i].push(new mapTile('Forest',2,[],1,50));
 			if(i == 0) tiles[i][f].objs.push(new mapObj(0,0,700,30,0,0));
 			if(f == 0) tiles[i][f].objs.push(new mapObj(0,0,30,700,0,0));
 			if(i == 17) tiles[i][f].objs.push(new mapObj(670,0,700,30,0,0));
@@ -122,6 +155,7 @@ class mapTile{
 		this.sfx = sfx;
 		this.max = max;
 		this.min = min;
+		this.roaster = 0;
 		this.bg = bg;
 		this.objs = objs;
 	}
@@ -136,6 +170,11 @@ class mapObj{
 		this.w =w;
 		this.t =t;
 		this.s =s;
+		this.r = 0;
+		if(typeOf(this.t) == 'Array'){
+			this.r = this.t[1];
+			this.t = this.t[0];
+		}
 
 			this.name = n;
 			this.chatChunks = c;

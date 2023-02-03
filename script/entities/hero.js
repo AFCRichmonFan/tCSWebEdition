@@ -1,6 +1,29 @@
 
 class hero{
 	constructor(name,level,atk,def,spd,hp,sprite,overSprites,ability1,wpn,ar){
+		if(typeof name != 'string'){
+			//bascially if we pass in a non custom object from the save function create a hero with their paramaters
+			
+			var d = name;
+
+			this.name=d.name;
+			this.level = d.level;
+			this.atk=d.atk;
+			this.xp = d.xp;
+			this.xpND = d.level * Math.round(1000**1.231);
+			this.def=d.def;
+			this.spd=d.spd;
+			this.hp = d.hp;
+			this.sprite=d.sprite;
+			this.overSprites=d.overSprites;
+			this.ability1=d.ability1;
+			this.wpn=d.wpn;
+			this.ar=d.ar;
+
+			return;
+			
+		}
+
 		this.name=name;
 		this.level = level;
 		this.atk=atk;

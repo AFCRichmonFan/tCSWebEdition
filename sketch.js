@@ -1,10 +1,62 @@
+
+let roasterPreview = -1;
+
+let hideDeleteBtns = false;
+
 //Github repo officially active!
 //Lets do this!
 
-//
-//TODO add every item
-//
+//this is a master list of all items in the game
+//the string is its name, and the # is its rarety level
+itemData = [
+	['Fabric',1,],
+	['Animal Hide',1,],
+	['Earwax',1,],
+	['Bat Wing',1,],
+	['Rock',1,],
+	['Scrapped Metal',1,],
+	['Goblin Tooth',1,],
+	['Stinger',2,],
+	['Strand of Web',2,],
+	['Stick',2,],
+	['Log',2,],
+	['Poison Vial',2,],
+	['Spider Fang',2,],
+	['Saddle',2,],
+	['Reins',2,],
+];
 
+//a variable that stores the button action for the editor
+let actionForEditor = 0;
+
+//who knows what this is
+var eb = 2;
+
+//the # for the level of battle that is needed
+var battleNeeded;
+
+//a bool that stores if the editor is in pen mode
+let editPenMode = 0;
+
+//stores which set of quest rewards are being displayed
+let rewardQuest = 0;
+
+//the rotation for the img of Izsak
+let playerImageRot = 0;
+
+//the current NPC the player is talking with
+let currentNPC;
+
+//the current dialouge of the given npc
+let chat = 0;
+
+//the current set of words that is being displayed for npc chat
+let currentChunk = 0;
+
+//the players current quest
+let currentQuest = 0;
+
+//the new obj to be added via the editor
 let objectToAdd = {
 	x: 0,
 	y: 0,
@@ -13,34 +65,25 @@ let objectToAdd = {
 	t: 0,
 	s: 0,
 	n: '',
-	q: []
-
+	q: [],
+	mx: 0,
+	my: 0
 }
 
-let itemData = [
-	["Fabric",0],
-	["Hide",0],
-	["Earwax",0],
-	["Bat Wing",0],
-	["Rock",0],
-	["Scrap Metal",0],
-	["Goblin Tooth",0],
-]
 
-let rewardQuest;
+//if the player can drag to create a new obj in the editor
+let canDrag = true;
 
-let editDrag = false;
+//something for the editor idk rly
+let editDrag;
 
-let playerImageRot = 0;
-let currentNPC;
-let chat = 0;
-let currentChunk = 0;
+//the new objs to be added via the editor
+let newObjects = [];
 
-let currentQuest = 0;
-
-
+//master list of all quests
 let sideQuests = [
 	new quest (
+		//the main game quest!
 		'Main Story',
 		[
 			"Nothing to do. Check back later!"
@@ -52,33 +95,42 @@ let sideQuests = [
 		'Recruit Stumpy the Stump',
 		[
 			'Talk to Stumpy',
-			//'Read the signpost',
-			//'Report back to Stumpy'
+			'Read the signpost',
+			'Report back to Stumpy'
 		],
-		[1,1,2,2,3],
-		10000000,
+		[],
+		0,
 		1
 	),
 
 ];
 
+//just sets the main quest to completed
 sideQuests[0].step ++;
 
+//honsetly I forgot
 let storyStep = 0;
 
+//a var that determins if the player is swapping a wpn or arm
 var wpnSwapType = 0;
 
+//something for enchanting
 var Rarety = 0;
 
-let startX;
-let starty;
-
+//the eqipped catalysts for enchanting
 let catalysts = [-1,-1,-1,-1,-1];
+
+//the rareties of the catalysts (see above)
 let catalystRares = [0,0,0,0,0];
 
+//something for enchanting catalysts
 let showCat = false;
 let catSlot;
+
+//the weapon that is being enchanted
 let enchantWeapon = 0;
+
+//the chances to get each rarety of enchanctment
 var chances = [-1,-1,-1,-1];
 
 let w = true;
@@ -91,8 +143,7 @@ let itemTYPE = 0;
 
 
 let editMode = 0;
-let gridSize = 25;
-let gridAmount = 700 / gridSize;
+let gridSize = 100;
 
 //tsfunc();
 
@@ -151,6 +202,7 @@ let rDisplay = 0;
 
 let inventory = [];
 
+//some test items for the inventory
 
 inventory.push(new item(0,0,"fabric",1,10));
 	
@@ -162,15 +214,16 @@ inventory.push(new item(7,1,"rare catalyst",3,10));
 inventory.push(new item(7,1,"epic catalyst",4,10));
 inventory.push(new item(7,1,"mythical catalyst",5,10));
 
-
-let yVelo = 0;
+//velocity variables for movement
 let xVelo = 0;
+let yVelo = 0;
 let speedVelo = 0.3;
 let maxVelo = 5;
 
-
+//the current heros that are in the sqap (-1 = none)
 let heroSquad = [0,1,-1];
 
+//function that can tell if the item should be displayed in the modal
 function mtm (id){
 	for(var i in itemModal.itemsToShow){
 		if((typeOf(id) == "weapon" || typeOf(id) == "armor") && invFilters[i] == 1){
@@ -182,10 +235,7 @@ function mtm (id){
 	return false;
 }
 
-//enemy for databank
-
-//list of enemies +_stats for databank
-
+//v2 of above function (I think)
 function MtypeMatch (id){
 	for(var i in itemModal.filters){
 	
@@ -293,7 +343,8 @@ let itemModal = {
 		}
 	},
 
-	//this funtion is run in the draw loop to add the modal GUI via p5
+
+//draw loop to add the modal GUI via p5
 	display: function () {
 	
 		textSize(20);
@@ -550,7 +601,7 @@ const Enemies = [
 		]
 	),
 	new enemy(
-		"Fab Goblin",1,
+		"Drippy Goblin",1,
 		5,2,1,3,
 		"goblin",2,
 		[
@@ -562,7 +613,7 @@ const Enemies = [
 	),
 	new enemy(
 		"Cultist Goblin",2,
-		1,4,5,4,
+		1,4,3,4,
 		"test",3,
 		[
 			new dropRate(6,75),
@@ -640,6 +691,17 @@ const Enemies = [
 
 
 //ability template
+
+//replaces battleTemplates
+const roasters = [
+	forest = [ 
+		Enemies[0],
+		Enemies[1],
+		Enemies[2],
+		Enemies[3],
+		Enemies[4]
+	]
+];
 
 //list of battle templates for databank
 const battleTemplates = [
@@ -809,8 +871,6 @@ const ArecipieData = [
 	),
 
 ];
-//potion recipies for databank
-brewRecipes = [];
 
 
 //for use in battle
@@ -844,11 +904,7 @@ function activateAbility(ability){
 //7 - SPD
 //8 - Heal
 
-//hero data for overworld
-let heroData = [
-	new hero("Izsak",1,
-		3,3,3,3,
-		0,0,
+let heroAbilities = [
 		new ability(
 			"Swift Evasion",
 			"Move quickly, avoiding enemy attacks. Increased SPD and DEF by 50% for 2 turn.",
@@ -858,11 +914,6 @@ let heroData = [
 				new chunk(2, 6, 2, 0.5)
 			]
 		),
-		defaultWeapon,defaultArmor,
-	),
-	new hero("Mothi",1,
-		4,2,3,3,
-		1,0,
 		new ability(
                         "Charge",
                         "Charge at an enemy. 50% chance to inflict the PAR effect for 2 turns.",
@@ -871,6 +922,21 @@ let heroData = [
                                 new chunk(6, 3, 2, 2, 0.5),
                         ]
                 ),
+
+];
+
+//hero data for overworld
+let heroData = [
+	new hero("Izsak",1,
+		3,3,3,3,
+		0,0,
+		0,
+		defaultWeapon,defaultArmor,
+	),
+	new hero("Mothi",1,
+		4,2,3,3,
+		1,0,
+		1,
 		defaultWeapon,defaultArmor,
 	),
 ];
@@ -935,60 +1001,15 @@ var Buttons = [];
 //background code, sfx code, object list
 //
 
+
+
 var tiles = [];
 
 loadMapBorders();
 
-tiles[6][7].objs.push(
-	new mapObj(100,100,100,100,0,0),
-	new mapObj(300,300,50,50,4,0),
-	new mapObj(100,200,50,50,2,1),
-);
-//tiles[6][7].max = 3;
-//tiles[6][7].min = 1;
+//instert all map code BELOW this line!
 
-tiles[5][7].objs.push(
-	//blacksmith
-	new mapObj(25,25,150,150,0,2),
-	new mapObj(25,160,20,150,4,2),
-	
-	//merchant
-	new mapObj(525,25,150,150,0,2),
-	new mapObj(525,160,20,150,5,2),
-
-	//wizards
-	new mapObj(525,525,20,150,6,3),
-	new mapObj(525,525,150,150,6,3),
-
-	//talking stump
-	new mapObj(200,200,100,100,11,0,'Stumpy the Stump', [ //chat chunks
-		new chatChunk (['Welcome to The Caravae Saga Izsak!','I hope you enjoy this game!',
-			'Try to go read that signpost over there.'],0,1,0),
-		new chatChunk (['Way to go!.','Now you know how to read a signpost'],2,1,2),
-
-	]),
-	new mapObj(400,200,50,50,11,3,'Signpost', [ //chat chunks
-		new chatChunk (['Hana Village. HERE','Forest -->'],-1,1,1),
-	]),
-
-	new mapObj(600,100,500,50,1,[[0,0],[2,2]],
-		2)
-
-	
-);
-
-tiles[4][7].objs.push(
-	new mapObj(400,200,50,50,11,0,'Grandpa Stump', [ //chat chunks
-		new chatChunk (["Why if it Isn't Izsak. Welcome!","Why don't you go try talking to Stumpy?",
-			"He may be able to help you in your adventure!"],-1,0,-1,1),
-	]),
-
-)
-
-tiles[19][19].objs.push(
-	new mapObj(25,160,160,40,12,3,[4,7],[100,100]),
-
-);
+addAllObjs();
 
 
 let mapObjectsDatabase = [];
@@ -997,28 +1018,10 @@ getMapObjects();
 
 tiles[19][19].bg = 1;
 
-tiles[5][7].bg = 0;
 
 tiles[4][8].objs.push(
 );
 //set tile's bg to a bg code
-tiles[4][8].bg = 1;
-
-/*
-var tiles = [
-	row1 = [
-		col1 = new mapTile(0,0,0,[
-		]),
-		col2 = new mapTile(6,4,0,[
-		])
-	],
-	row2 = [
-		col1 = new mapTile(5,3,0,[]),
-		col2 = new mapTile(03,52,0,[]),
-	]
-
-];
-*/
 
 let sayNothing = new chatChunk (['...'],0,0),
 
@@ -1031,12 +1034,28 @@ r = 0;
 cx = 0;
 cy = 0;
 
+class checkPoint {
+	constructor(){
+		this.x = 0;
+		this.y = 0;
+		this.triggered = false;
+	}
+}
+
+let checkPoints = {
+	right: new checkPoint,
+	up: new checkPoint,
+	down: new checkPoint,
+	left: new checkPoint,
+};
+
 
 //overworld map positions
-mx = 4;
-my = 7;
+mx = 0;
+my = 1;
 
 
+let testData = new gameSave();
 
 //sprite variable lists
 var mapImages = [];
@@ -1068,25 +1087,52 @@ var mapBGImages = [];
 //default to copy 
 //mapBGImages.push("");
 
-mapBGImages.push("https://www.myteklab.com/apps/tileeditor/screenshots/3062.png");
+mapBGImages.push("https://www.myteklab.com/apps/tileeditor/screenshots/3887.png");
 
 mapBGImages.push("https://www.myteklab.com/apps/tileeditor/screenshots/3113.png");
+
+mapBGImages.push("https://www.myteklab.com/apps/tileeditor/screenshots/3887.png");
 
 var menuBackground = "https://www.myteklab.com/user_assets/930-NewFile-6266ce9ca7e54.png";
 
 var gameFont;
 
+var enemySprites = [];
+
 function preload() {
 
+	enemySprites.push(
 
+		['https://www.myteklab.com/user_assets/930-tCSGoblin3-631102d0d78ec.png',160, 1],
+		['https://www.myteklab.com/user_assets/930-FabGoblin2-631118e5ee846.png',160, 1],
+		['https://www.myteklab.com/user_assets/930-tCsSpriteOutline2-6311191ceb2a9.png',200, 1],
+		['https://www.myteklab.com/user_assets/930-tCSGoblin3-631102d0d78ec.png',160, 1],
+		['https://www.myteklab.com/user_assets/930-tCSGoblin3-631102d0d78ec.png',160, 1],
+
+	)
+
+	//black to copy
+	//mapImages.push(new mapImg('url',x/y,frames,spd));
 
 	mapImages.push(new mapImg('sprites/stump.png'));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-Enemy-6219220766421.png',96,6,0.35));
-	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-pixelart-project-61ac16f1e93f6.png'));
-	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-WizardsShop-62196c913018f.png',200,6,0.05));
-	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCScampfire-62196de14c403.png',256,10,0.25));
-  
+	//mapImages.push(new mapImg(''));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonWall-63c85d93deca4.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonFloor2-6369769e16a98.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonWallVert-63c98283a18fe.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonDoor-6392642d6136b.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/apps/tileeditor/screenshots/4274.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-pixelart-project-63c856966d222.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-pixelart-project-63c858b1bbe8a.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonWall-63c9843924dfd.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonWallVert-63c981bab0cd5.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonWallVert-63c9835495211.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonWallVert-63c986f0d1b20.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonDooropen-63d19c64863c3.png'));
+	//mapImages.push(new mapImg(''));
+	
  
+
 	soundSystem.add('Battle','music/Battle_theme.mp3');
 	soundSystem.add('Forest','music/Rocky_forest_theme.mp3');
 
@@ -1096,6 +1142,10 @@ function preload() {
 
 	for(var i in mapBGImages){
 		mapBGImages[i] = loadImage(mapBGImages[i]);
+	}
+
+	for(var i in enemySprites){
+		enemySprites[i][0] = loadImage(enemySprites[i][0]);
 	}
 
   
@@ -1127,7 +1177,7 @@ function preload() {
 	buttonImages[33] = loadImage('https://www.myteklab.com/user_assets/930-partswap1-61b93aa9b5715.png');
 	buttonImages[34] = loadImage('https://www.myteklab.com/user_assets/930-partswap2-61b93aa74adb9.png');
 
-	buttonImages[101] = loadImage('https://www.myteklab.com/user_assets/930-pixelart-project-61aa8e10a5c2b.png');
+	buttonImages[101] = loadImage('https://www.myteklab.com/user_assets/930-pixelart-project-630fc12db1eb3.png');
 	buttonImages[102] = loadImage('https://www.myteklab.com/user_assets/930-pixelart-project-61aa8e12dcf46.png');
 	buttonImages[103] = loadImage('https://www.myteklab.com/user_assets/930-pixelart-project-61aa8e1561eae.png');
 	buttonImages[104] = loadImage('https://www.myteklab.com/user_assets/930-pixelart-project-61aa8e180b338.png');
@@ -1189,10 +1239,10 @@ var keyImput = {
 var press = false;
 function keyPressed() {
 	if(phase == 3){ //overworld
-			xVelo = 0;
-			yVelo = 0;
+			//xVelo = 0;
+			//yVelo = 0;
 		for(var i in keyImput){
-			keyImput[i] = false;
+			//keyImput[i] = false;
 		}
 		//try {
 			keyImput[binds[key]] = true;
@@ -1202,6 +1252,8 @@ function keyPressed() {
 	press = true;
 
 }
+
+
 function keyReleased() {
 
 	if(key === 'P'){
@@ -1209,16 +1261,47 @@ function keyReleased() {
 		//if (phase == 41) phase = 3;
 		//if (phase == 3) phase = 41;
 	}
-	if(phase == 41){
+	if(phase == 5){
 		if(key === 'E'){
 			gridSize += 25;
 		}
 		if(key === 'Q'){
 			gridSize -= 25;
 		}
+		if(gridSize < 25) gridSize = 25;
+		if(key === 'W') {
+			my --;
+			loadMapTiles();
+		}
+		
+		if(key === 'S') {
+			my ++;
+			loadMapTiles();
+		}
+		
+		if(key === 'A') {
+			mx --;
+			loadMapTiles();
+		}
+		if(key === 'D') {
+			mx ++;
+			loadMapTiles();
+		}
+		
+		if(key === 'Z'){
+			phase = 3;
+			clearButtons();
+			return;
+		}
+
 	}
-	
+
 	if(phase == 3){
+		if(keyImput['editor']){
+			phase = 5;
+			addMenuButtons(22);
+			return;
+		}
 		try {
 			keyImput[binds[key]] = false;
 			
@@ -1246,7 +1329,6 @@ function keyReleased() {
 						x = currentNPC[1][0]; 
 						y = currentNPC[1][1]; 
 
-
 						loadMapTiles();
 
 						return;
@@ -1263,7 +1345,6 @@ function keyReleased() {
 						for(var i in currentNPC.chatChunks){
 							//grab that chunk
 							chunkI = currentNPC.chatChunks[i];
-
 							
 							//if we have reacher a minimum point in another quest
 							if(chunkI.minimum <= sideQuests[chunkI.quest].step){
@@ -1347,6 +1428,12 @@ function setup() {
 			
 		}
 	}
+	for(var i in enemySprites){
+		img = enemySprites[i];
+
+		enemySprites[i][0] = sheetify(img[0],img[1]);
+		enemySprites[i][1] = img[2]
+	}
 
 	items = sheetify(items, 48);
 	rarety = sheetify(rarety, 52);
@@ -1374,14 +1461,23 @@ loadMapTiles();
 loadMapTiles();
 
 
+//soundSystem.PLAY('Forest');
+
+//menu = 25;
+
+//addMenuButtons(menu);
+
 let imput = 0;
 //main draw functiion
 function draw() {
 	//basic setup
 	clear();
-	background(100);
-	angleMode(DEGREES);
 	
+	background(100);
+	
+	angleMode(DEGREES);
+
+	canDrag == true;
 
 	strokeWeight(1);
 
@@ -1389,11 +1485,15 @@ function draw() {
 	imput = btnClicks();
 	processButtons();
 	//if on the main menu
-if(phase == 1){
+	
+
+	if(phase == 1){
 
 	//console.log(soundSystem.tracks['Forest']);
 
-	soundSystem.PLAY('Forest');
+		
+	displayMenu(menu);
+
 
 	phase = 3;
 
@@ -1405,7 +1505,29 @@ if(phase == 1){
 			if(heroSquad[2] > 0) battleStatBlock(sideHero2,550,500);
 		for(var i in enemies){
 			battleStatBlock(enemies[i],250+(150*i+1),600,btn.y);
+
+			e = enemies[i];
+
+			push();
+
+			translate(200 + 110 * i,25 );
+
+			image(enemySprites[e.sprite][0][Math.round(e.tick)],
+				//enemySprites[e.sprite][0][Math.round(enemy.tick)],/*tick*/
+				0,0,200,200);
+
+			var timer = enemySprites[e.sprite][1];
+			var speed = enemySprites[e.sprite][2] / 60;
+
+			e.tick += speed;
+
+			if(e.tick > timer){
+				e.tick = 0;
+			}
+
+			pop();
 		}
+
 		
 		if(combatHero.effects.length > 3){
 			fill(0);
@@ -1452,7 +1574,7 @@ if(phase == 1){
 				case 3: 
 					//combat ability 1
 					if(combatHero.ab1Cool == 0){
-						Ability = combatHero.ability1;
+						Ability = heroAbilities[combatHero.ability1];
 						combatImput = 3;
 						combatPhase = 1;
 						targetType = Ability.targetType;
@@ -1988,13 +2110,10 @@ if(phase == 1){
 	}
 	//overworld
 } else if (phase == 3){
-	
-		if(keyImput['editor']){
-			phase = 5;
-		}
 
 	if(newTile.bg != -1){
 		image(mapBGImages[newTile.bg],0,0,700,700);
+		
 	}
 
 	
@@ -2006,19 +2125,50 @@ if(phase == 1){
 	//Load Map Tiles
 	//
 	
+	checkPoints.left.x = x - 18.5;
+	checkPoints.left.y = y;
+	
+	checkPoints.right.x = x + 27;
+	checkPoints.right.y = y;
+	
+	checkPoints.up.x = x;
+	checkPoints.up.y = y - 5;
+	
+	checkPoints.down.x = x;
+	checkPoints.down.y = y + 28.5;
+
+	
 	var te = "false";
-	for(var obj in newTile.objs){
-		var o = newTile.objs[obj]
-		if(colision(newTile.objs[obj]) && newTile.objs[obj].t  > 0
-			
+
+  for(var i in checkPoints){
+    checkPoints[i].triggered = false;
+  }
+	
+  if(checkPoints.left.triggered){
+    rect(100,50,50,50);
+  }
+
+	
+  for(var obj in newTile.objs){
+  
+    var hasColided = false;
+	 
+    var o = newTile.objs[obj]	
+
+		for(var i in checkPoints){
+			var c = checkPoints[i];
+		
+      if(colision(o,c) && o.t > 0) {
+				checkPoints[i].triggered = true;
+				hasColided = true;
+        console.log('hit ' + i);
+			}
+		}
+
+		if(hasColided	
 		){//collide with an obj
 						//todo switch this to checking the obj's type
 
-			console.log(stopPlayer);
-			if(stopPlayer){
-				//yVelo = 0;
-				//xVelo = 0;
-			}
 
 					textSize(20);
 					fill(255);
@@ -2054,10 +2204,6 @@ if(phase == 1){
 					shopOver = 12;
 					msgDisplay('Door' );
 				}
-				if (newTile.objs[obj].t == 11223){ //campfire
-					shopOver = 10;
-					msgDisplay("click 'e' to switch your heros!");
-				}
 			te = "true";
 			var stopPlayer = true;
 			if(o.t == 1 && o.name != false){
@@ -2066,56 +2212,44 @@ if(phase == 1){
 					te = 'false';
 				}
 			}
-			break;
+			//break;
 		}else{
 			te = "false";}
 		text(te,200,100);
 	}
-	//sets the cx+cy based on rotation
-	if(r == 90){
-		cx = x + 15 + xVelo;
-		cy = y;
-	}
-	else if (r == 0){
-		cx = x;
-		cy = y - 15 + yVelo;
-	}
-	else if (r == 270){
-		cx = x - 15 + xVelo;
-		cy = y;
-	} 
-	else if (r == 180){
-		cx = x;
-		cy = y + 15 + yVelo;
-	}
-		
-	if(keyImput.left) r = 270;
-	if(keyImput.right) r = 90;
-	if(keyImput.up) r = 0;
-	if(keyImput.down) r = 180;
 	
-	if(te == "false"){
+		
+	//if(keyImput.left) r = 270;
+	//if(keyImput.right) r = 90;
+
+
 	//detects key presses and moves player
 	shopOver = 0;
 		if(menu == 0 && phase == 3){
 			if(keyImput.left && xVelo > -1*maxVelo) xVelo -= speedVelo;
 			if(keyImput.right && xVelo < maxVelo) xVelo += speedVelo;
-			if(keyImput.down && yVelo < maxVelo) yVelo += speedVelo;
+			
 			if(keyImput.up && yVelo > -1*maxVelo) yVelo -= speedVelo;
+      if(keyImput.down && yVelo < maxVelo) yVelo += speedVelo;
 		
 		}//end menu open check
 		
-		x += xVelo;
-		y += yVelo;
+	if(checkPoints['up'].triggered && yVelo < 0) yVelo = 0;
+	if(checkPoints['down'].triggered && yVelo > 0) yVelo = 0;
 	
-	}//end colision check
-		
-	if(!keyImput.left && !keyImput.right) xVelo = 0;
+	if(checkPoints['left'].triggered && xVelo < 0) xVelo = 0;
+	if(checkPoints['right'].triggered && xVelo > 0) xVelo = 0;
+	
+
+  if(!keyImput.left && !keyImput.right) xVelo = 0;
 	if(!keyImput.up && !keyImput.down) yVelo = 0;
 	
 	if(keyImput.left && keyImput.right) xVelo = 0;
 	if(keyImput.up && keyImput.down) yVelo = 0;
 
+	x += xVelo;
+	y += yVelo;
+			
 	if(x < 21){
 		restoreEnemies();
 		mx --;	
@@ -2150,10 +2284,10 @@ if(phase == 1){
 	}
 	
 
-	rect(0,0,20,700);
+	/*rect(0,0,20,700);
 	rect(680,0,20,700);
 	rect(0,0,700,20);
-	rect(0,680,700,20);
+	rect(0,680,700,20);*/
 
 	fill(220);
 	
@@ -2166,10 +2300,18 @@ if(phase == 1){
 	//
 	//Display player and check particle
 	//
-	if(r == 270) playerImageRot = 0;
-	if(r == 90) playerImageRot = 1;
+	if(xVelo < 0) {
+		playerImageRot = 0;
+	} else if (xVelo > 0){
+		playerImageRot = 1;
+	}
 	player(x,y,playerImageRot);
-	cParticle(cx,cy);
+	
+	for(var i in checkPoints){
+		cx = checkPoints[i].x;
+		cy = checkPoints[i].y;
+		cParticle(cx,cy);
+	}
 	
 
 	if(menu > 0){
@@ -2426,19 +2568,75 @@ if(phase == 1){
 } else if (phase == 4){
 
 } else if (phase == 5){
+		
+
+	if(imput == -2){
+		//confing
+		editPenMode = 1;
+
+		//start config
+		menu = 20;
+
+		addMenuButtons(menu);
+	}
+
+	if(imput == -3){
+
+		//drag n drop mode
+		editPenMode = 0;
+	}
+
+	if(imput == -4){
+		hideDeleteBtns = false;
+		addMenuButtons(22);
+	}
+
+	if(imput == -5){
+		hideDeleteBtns = true;
+		addMenuButtons(22);
+
+	}
+
+	if(imput == -6){
+		//menu = 23;
+		addMenuButtons(menu);
+	}
+
+	if(imput == -8){
+		//menu = 24;
+		addMenuButtons(menu);
+	}
+
+	canDrag = true;
 
 	//rendering
 	image(mapBGImages[newTile.bg],0,0,700,700);
+		
+	push();
+
+	textSize(25);
 
 	loadMapImgs();
 
+	text("Map tile Roaster", 500,30);
+
+	for(var i in roasters[newTile.roaster]){
+		enemy = roasters[newTile.roaster][i];
+
+		translate(0, 30);
+
+		text(enemy.name,500,60);
+	}
+	
+	pop();
+
 	if(menu == 0){
-	for(var i = 0; i < gridAmount; i ++){
+	for(var i = 0; i < 700/gridSize; i ++){
 		
 		//horizontal lines
 		line(0,i*gridSize,700,i*gridSize);
 			
-		for(var f = 0; f < gridAmount; f ++){
+		for(var f = 0; f < 700/gridSize; f ++){
 			//verticl lines
 			line(f*gridSize,0,f*gridSize,700);
 
@@ -2453,19 +2651,103 @@ if(phase == 1){
 	if(editDrag){
 		fill(0, 102, 255);
 
+		var ox = 0;
+		var oy = 0
+
 		var currentX = gridSize * Math.ceil( mouseX / gridSize );
-		if(currentX > startX) var currentX = gridSize * Math.floor( mouseX / gridSize );
-		
+		if(currentX < startX) {
+			currentX = gridSize * Math.floor( mouseX / gridSize );
+			ox = gridSize;
+		}
 		var currentY = gridSize * Math.ceil( mouseY / gridSize );
-		//if(currentY < startY) var currentY = gridSize * Math.floor( mouseY / gridSize );
+		if(currentY < startY) {
+			currentY = gridSize * Math.floor( mouseY / gridSize );
+			oy = gridSize;
+		}
 
-
-		rect(startX, startY, currentX - startX, currentY - startY);
+		rect(startX + ox, startY + oy, currentX - startX, currentY - startY);
 	}
 
 	rect(Math.floor(mouseX / gridSize) * gridSize,Math.floor(mouseY / gridSize) * gridSize,gridSize,gridSize);
 
 	pop();
+
+		//chck for button clicks
+		//
+
+		if(imput > 0){
+
+			if(actionForEditor == 0){
+				newObjects.splice(imput - 1,1);
+				addMenuButtons(22);
+
+			} else if(actionForEditor == 1){
+
+				newObjects[imput -1 ].r -= 90;
+
+			} else if(actionForEditor == 2){
+				newObjects[imput -1 ].r += 90;
+
+			}
+		}
+
+		if(imput == -1){
+			console.log('print');
+
+
+				var newCor = false;
+			var outputString = "";
+
+			for(var i in newObjects){
+
+
+				var obj = newObjects[i]
+
+				//do we need to open a new map x/y tile?
+				//well, is it our first time through,
+				//or do we have a new x/y cor?
+				if(i == '0'|| //is it our first object?
+					obj.name[0] != newObjects[JSON.parse(i - 1)].name[0] || //diff x
+					obj.name[1] != newObjects[JSON.parse(i - 1)].name[1]) { //diff y
+					
+				
+					//we need to check if its NOT our first runthrough, that means we need to close the old map tile
+					if(i != '0'){
+						outputString += '); \n';
+					}
+
+					//we start editing a new map tile
+					outputString += "tiles["+obj.name[0]+"]["+obj.name[1]+"].objs.push( \n ";
+
+				}
+
+				//start building a new map object
+				outputString += " \t new mapObj(";
+
+					//output the obj's various attributes
+					outputString += obj.x + ",";
+					outputString += obj.y + ",";
+					outputString += obj.h + ",";
+					outputString += obj.w + ",";
+					if(obj.r != 0) outputString += "[";
+					outputString += obj.t + ",";
+					if(obj.r != 0) outputString += obj.r + "],";
+
+					outputString += obj.s;
+
+				//close the map object
+				outputString += "), \n"
+			}
+
+			outputString += ');';
+
+			console.log(outputString);
+		}
+
+		//console.log(imput);
+
+processButtons();
+
 	} else {
 		displayMenu(menu);
 	}
@@ -2475,26 +2757,61 @@ if(phase == 1){
 }
 
 function mousePressed(){
-	if(phase == 5){//in editor mode
+	if(phase == 5 && menu == 0 && imput == 0){//in editor mode
 		if(!editDrag) { //start dragging
-			editDrag = true;
+			if(canDrag){
+				
+				startX = Math.floor( mouseX / gridSize ) * gridSize;
+				startY = Math.floor( mouseY / gridSize ) * gridSize;
 
-			startX = Math.floor( mouseX / gridSize ) * gridSize;
-			startY = Math.floor( mouseY / gridSize ) * gridSize;
+				//if we are in drag n drop mode
+				if(editPenMode == 2){
+					
+					newObjects.push(new mapObj(
+						startX,
+						startY,
+						gridSize,
+						gridSize,
+						
+						objectToAdd.t,
+						objectToAdd.s,
+						[mx,my]
+	
+					));
+
+					return;
+				}
+
+				editDrag = true;
+
+			}
 		} else { //add a new object
 			
+			var ox = 0;
+			var oy = 0
+		
 			var currentX = gridSize * Math.ceil( mouseX / gridSize );
-			//if(currentX < startX) var currentX = gridSize * Math.floor( mouseX / gridSize );
+			if(currentX < startX) {
+				currentX = gridSize * Math.floor( mouseX / gridSize );
+				ox = gridSize;
+			}
+			var currentY = gridSize * Math.ceil( mouseY / gridSize );
+			if(currentY < startY) {
+				currentY = gridSize * Math.floor( mouseY / gridSize );
+				oy = gridSize;
+			}
+			
+			var currentX = gridSize * Math.ceil( mouseX / gridSize );
 		
 			var currentY = gridSize * Math.ceil( mouseY / gridSize );
 			//if(currentY < startY) var currentY = gridSize * Math.floor( mouseY / gridSize );
 			
-			objectToAdd.x = startX;
-			objectToAdd.y = startY;
+			objectToAdd.x = startX + ox;
+			objectToAdd.y = startY + oy;
 			objectToAdd.w = currentX - startX;
 			objectToAdd.h = currentY - startY;
 
-			menu = 20;
+		menu = 20;
 			addMenuButtons(20);
 		}
 	}
@@ -2527,6 +2844,8 @@ var cParticle = (x,y) => {
 
 var mapobj = (x,y,h,w,t) => {
 	push();
+	
+	noStroke();
 
 	if(t == 1){
 		fill(20,200,20);
@@ -2534,7 +2853,7 @@ var mapobj = (x,y,h,w,t) => {
 		fill(20,20,200);
 	}
 
-	rect(x,y,h,w);
+	//rect(x,y,h,w);
 
 	pop();
 }

@@ -3,7 +3,9 @@ function loadBattleGui(){
 	clearButtons();
 	Buttons.push( new Button(5,525,75,75,1,0,"Attack",true));
 	Buttons.push( new Button(5,615,75,75,2,heroData[heroSquad[0]].wpn.type,"Weapon Ability",true, heroData[heroSquad[0]].name));
-	Buttons.push( new Button(170,525,75,75,3,0,combatHero.ability1.name,true,combatHero.ability1.disc));
+	Buttons.push( new Button(170,525,75,75,3,0,heroAbilities[combatHero.ability1].name
+		,true,
+		heroAbilities[combatHero.ability1].disc));
 //	Buttons.push( new Button(170,615,75,75,4,0,combatHero.ability2.name,true,combatHero.ability2.disc));
 	Buttons.push( new Button(85,575,75,75,5,0,"Items",true));
 	Buttons.push( new Button(85,480,75,75,6,1,"Run",true));

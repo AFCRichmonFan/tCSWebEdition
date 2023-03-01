@@ -11,21 +11,21 @@ Programing:
 Jeremy Jordan
 
 Story:
-Jeremy Jordan
-M J Copeland
-Ian / Mothi
-JSON
+Jeremy Jordan,
+M J Copeland,
+Ian / Mothi,
+JSON,
 
 Art:
-Jeremy Jordan
-Captian Mudkip
-danthemanwong
-obwes
-vlmwireless
+Jeremy Jordan,
+Captian Mudkip,
+danthemanwong,
+obwes,
+vlmwireless,
 
 Music:
-Ian - Mothi
-qwertyy
+Ian - Mothi,
+qwertyy,
 
 Gameplay Design:
 Jeremy Jordan

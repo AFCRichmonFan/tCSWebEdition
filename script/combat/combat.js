@@ -12,6 +12,12 @@ function generateBattle(){
 	xVelo = 0;
 	yVelo = 0;
 
+  keyImput.left = false;
+  keyImput.right = false;
+  keyImput.up = false;
+  keyImput.down = false;
+
+
 	setBattleVars();
 	
 	hero = heroData[heroSquad[0]];
@@ -98,6 +104,7 @@ class combatEntity {
 		if(team==1){
 			mod = Math.round(Math.random() * 3) - 2;
 			mod = constrain(mod,0,51);
+      entity.encountered = true;
 		}
 		this.level =  battleNeeded + mod;
 		this.name = entity.name;

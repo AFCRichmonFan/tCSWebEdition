@@ -1099,7 +1099,16 @@ var gameFont;
 
 var enemySprites = [];
 
+var heroCombatSprites = [];
+
 function preload() {
+
+
+heroCombatSprites.push(
+  
+		//['',160, 1],
+		['https://www.myteklab.com/user_assets/930-IzsakBattleSprite-641cd60ac3201.png',160, 1],
+)
 
 	enemySprites.push(
 
@@ -1147,6 +1156,9 @@ function preload() {
 	for(var i in enemySprites){
 		enemySprites[i][0] = loadImage(enemySprites[i][0]);
 	}
+	for(var i in heroCombatSprites){
+		heroCombatSprites[i][0] = loadImage(heroCombatSprites[i][0]);
+	}
 
   
 	//items = loadImage('https://www.myteklab.com/user_assets/930-tCSmasteritems16x16-61aacdd72c2a8.png');
@@ -1171,6 +1183,7 @@ function preload() {
 	buttonImages[2] = loadImage('https://www.myteklab.com/user_assets/930-combatstatsoutline-61a28f7bc605a.png');
 	buttonImages[3] = loadImage('https://www.myteklab.com/user_assets/930-pixelart-project-61d619c3186ef.png');
 	buttonImages[4] = loadImage('https://www.myteklab.com/user_assets/930-pixelart-project-61d619b89e372.png');
+	buttonImages[5] = loadImage('https://www.myteklab.com/user_assets/930-NewFile-641cdcbc6c050.png');
 	buttonImages[22] = loadImage('https://www.myteklab.com/user_assets/930-ForgeButton-61aebad6ab578.png');
 	
 	buttonImages[32] = loadImage('https://www.myteklab.com/user_assets/930-partswap0-61b93aa20744a.png');
@@ -1434,6 +1447,14 @@ function setup() {
 		enemySprites[i][0] = sheetify(img[0],img[1]);
 		enemySprites[i][1] = img[2]
 	}
+	
+  for(var i in heroCombatSprites){
+		img = heroCombatSprites[i];
+
+  
+		heroCombatSprites[i][0] = sheetify(img[0],img[1]);
+    heroCombatSprites[i][1] = img[2]
+	}
 
 	items = sheetify(items, 48);
 	rarety = sheetify(rarety, 52);
@@ -1500,30 +1521,62 @@ function draw() {
 } else if (phase == 2){
 
 	if(combatPhase != 6){
-			battleStatBlock(combatHero,250,500);
-			battleStatBlock(sideHero1,400,500);
+			
+      push();
+			translate(20,250);
+
+      image(heroCombatSprites[combatHero.sprite][0][Math.round(combatHero.tick)],
+				0,0,200,200);
+
+        fill('red');
+        rect(85,240,80,10);
+        
+        fill('green');
+        if(combatHero.hp > 0) rect(85,240,80 * (combatHero.hp/combatHero.hpMax),10);
+        
+        textSize(15);
+        fill('black');
+        text(combatHero.name,85,230);
+
+
+        combatHero.tick += heroCombatSprites[combatHero.sprite][2] / 60;
+        if(combatHero.tick > heroCombatSprites[combatHero.sprite][1]) combatHero.tick = 0;
+			
+      pop();
+
+      //battleStatBlock(combatHero,250,500);
+			//battleStatBlock(sideHero1,400,500);
 			if(heroSquad[2] > 0) battleStatBlock(sideHero2,550,500);
 		for(var i in enemies){
-			battleStatBlock(enemies[i],250+(150*i+1),600,btn.y);
 
+			//battleStatBlock(enemies[i],250+(150*i+1),600,btn.y);
 			e = enemies[i];
+      var p = 0;
+      if(i == 1) p += 40;
 
 			push();
 
-			translate(200 + 110 * i,25 );
+			translate(220 + 140 * i,75 + p);
+
+        fill('red');
+        rect(50,-20,80,10);
+        
+        fill('green');
+        if(e.hp > 0) rect(50,-20,80 * (e.hp/e.hpMax),10);
+        
+        textSize(15);
+        fill('black');
+        text(e.name + " Lv: " + e.level,50,-30);
 
 			image(enemySprites[e.sprite][0][Math.round(e.tick)],
-				//enemySprites[e.sprite][0][Math.round(enemy.tick)],/*tick*/
-				0,0,200,200);
+				0,0,175,175);
 
 			var timer = enemySprites[e.sprite][1];
 			var speed = enemySprites[e.sprite][2] / 60;
 
 			e.tick += speed;
 
-			if(e.tick > timer){
-				e.tick = 0;
-			}
+			if(e.tick > timer) e.tick = 0;
 
 			pop();
 		}
@@ -1775,17 +1828,6 @@ function draw() {
 	if(combatPhase == 1){
 	push();
 
-		textSize(25);
-		fill(0,0,0,50);
-		noStroke();
-		//upper
-		rect(0,0,700,500);
-		noStroke();
-		//upper
-		rect(0,0,700,500);
-		//for btns
-		rect(0,500,250,200);
-		fill(0);
 		text("Choose your target",300,450);
 
 		fill(0,0,0,0);

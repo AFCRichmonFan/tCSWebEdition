@@ -1,19 +1,17 @@
 
 function loadBattleGui(){
 	clearButtons();
-	Buttons.push( new Button(5,525,75,75,1,0,"Attack",true));
-	Buttons.push( new Button(5,615,75,75,2,heroData[heroSquad[0]].wpn.type,"Weapon Ability",true, heroData[heroSquad[0]].name));
-	Buttons.push( new Button(170,525,75,75,3,0,heroAbilities[combatHero.ability1].name
+	Buttons.push( new Button(25,525,300,75,1,0,"Attack",true));
+	Buttons.push( new Button(25,615,300,75,2,heroData[heroSquad[0]].wpn.type,"Weapon Ability",true, heroData[heroSquad[0]].name));
+	Buttons.push( new Button(375,525,300,75,3,0,heroAbilities[combatHero.ability1].name
 		,true,
 		heroAbilities[combatHero.ability1].disc));
 //	Buttons.push( new Button(170,615,75,75,4,0,combatHero.ability2.name,true,combatHero.ability2.disc));
-	Buttons.push( new Button(85,575,75,75,5,0,"Items",true));
-	Buttons.push( new Button(85,480,75,75,6,1,"Run",true));
+	//Buttons.push( new Button(375,525,300,75,5,0,"Items",true));
+	Buttons.push( new Button(375,615,300,75,6,1,"Run",true));
 	loadBattleStats();
 }
 function loadBattleStats(){
-	Buttons.push( new Button(250,500,150,100,7,2,"Hero's Stats"));
-
 
 	for(var i in combatHero.effects){
 		efc = combatHero.effects[i];
@@ -45,21 +43,26 @@ function loadBattleStats(){
 	}
 	}
 
+	Buttons.push( new Button(85,250,100,200,7,5,"Hero's Stats"));
+
 
 	if(heroSquad[1] >=0){
 		Hero1 = heroData[heroSquad[1]];
-	Buttons.push( new Button(400,500,150,100,8,2,"Side Hero1 's Stats"));
+	Buttons.push( new Button(200,250,100,200,8,5,"Side Hero1 's Stats"));
 	} else {
 		Hero1 = -1;
 	}
 	if(heroSquad[2] >= 0){
 		Hero2 = heroData[heroSquad[2]];
-	Buttons.push( new Button(550,500,150,100,9,2,"Side Hero2's Stats"));
+	Buttons.push( new Button(315,250,100,200,9,5,"Side Hero2's Stats"));
 	} else {
 		Hero2 = -1;
 	}
 	for(var i in enemies){
-		Buttons.push(new Button(250+(150*i+1),600,150,100,(10+JSON.parse(i)),2,"Enemy#" + i));
+			//translate(220 + 140 * i,75 );
+      var p = 0;
+      if(i == 1) p += 40;
+		Buttons.push(new Button(250+(140*i),75 + p,100,200,(10+JSON.parse(i)),5,"Enemy#" + i, false,false));
 	}
 }
 

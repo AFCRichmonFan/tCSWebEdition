@@ -21,6 +21,7 @@ class enemy{
 		this.ability2=a2;
 		this.ability3=a3;
 		this.xp = this.level*100;
+    this.encountered = false;
 	}
 	Attack(mod=0){
 		return Math.round(

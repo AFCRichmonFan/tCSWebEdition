@@ -57,6 +57,8 @@ let currentChunk = 0;
 //the players current quest
 let currentQuest = 0;
 
+//hello from local vs code!
+
 //the new obj to be added via the editor
 let objectToAdd = {
 	x: 0,

@@ -12,7 +12,7 @@ Jeremy Jordan
 
 Story:
 Jeremy Jordan,
-M J Copeland,
+Satoshi,
 Ian / Mothi,
 JSON,
 
@@ -31,7 +31,7 @@ Gameplay Design:
 Jeremy Jordan
 Ian - Mothi
 JSON
-M J Copeland
+Satoshi
 
 Balancing:
 Jeremy Jordan
@@ -39,6 +39,6 @@ Ian - Mothi
 
 Lead Develoupers
 Jeremy Jordan
-M J Copeland
+Satoshi
 JSON
 Ian - Mothi

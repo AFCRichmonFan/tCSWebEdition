@@ -3,7 +3,7 @@ tCS web respository
 This is the official web repo for The Caravae Saga!
 
 STORY OUTLINE:
-DOne, coming soon to an README near you!
+Done, coming soon to an README near you!
 
 -- CREDITS --
 

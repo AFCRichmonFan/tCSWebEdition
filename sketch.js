@@ -1125,7 +1125,7 @@ heroCombatSprites.push(
 	//black to copy
 	//mapImages.push(new mapImg('url',x/y,frames,spd));
 
-	mapImages.push(new mapImg('sprites/stump.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-Stump-6420607bf1b5f.png'));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-Enemy-6219220766421.png',96,6,0.35));
 	//mapImages.push(new mapImg(''));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonWall-63c85d93deca4.png'));

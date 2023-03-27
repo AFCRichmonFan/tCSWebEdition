@@ -75,11 +75,14 @@ function loadMapImgs(){
 var mousePressedDown = false;
 
 //changes enemies from defeated to alive when player leaves a tile on overworld
+//revers enemies to their og XY positions when the player leaves a tile
 function restoreEnemies(){
 	for (var e in newTile.objs){
-		console.log(newTile.objs[e].t);
-		if(newTile.objs[e].t == 3){
-			newTile.objs[e].t = 2;
+		var en = newTile.objs[e];
+		if(en.t == 3){
+			en.t = 2;
+			en.x = en.ogx;
+			en.y = en.ogy;
 		}
 	}
 }
@@ -166,6 +169,20 @@ class mapObj{
 	constructor(x,y,h,w,t,s,n=false,c=false,q=0){
 		this.x =x;
 		this.y =y;
+
+		this.ogx = x; //the og x/y pos for enemies so they can be returned to their original positions after chasing the hero
+		this.ogy = y;
+
+		this.xVelo = 0; //movements velocities if enemy
+		this.yVelo = 0;
+
+		this.checkPoints = {
+			//right: new checkPoint,
+			//up: new checkPoint,
+			//down: new checkPoint,
+			//left: new checkPoint,
+	};
+
 		this.h =h;
 		this.w =w;
 		this.t =t;
@@ -181,6 +198,34 @@ class mapObj{
 
 		this.frames = this.s.frames;
 		this.tick = 0;
+	}
+
+	move () {
+		//update check points locations
+		this.moveCheckPoints();
+
+		//update velocities
+		if(this.x > x){
+			this.xVelo -= speedVelo * 0.5;
+		} else {
+			this.xVelo += speedVelo * 0.5;
+		}
+
+
+	}
+
+	moveCheckPoints () {
+		this.checkPoints.left.x = this.x - this.w/2;
+		this.checkPoints.left.y = this.y;
+		
+		this.checkPoints.right.x = this.x + this.w * 1.5;
+		this.checkPoints.right.y = this.y;
+		
+		this.checkPoints.up.x = this.x;
+		this.checkPoints.up.y = this.y - this.h / 2;
+		
+		this.checkPoints.down.x = this.x;
+		this.checkPoints.down.y = this.y + this.h * 1.5;
 	}
 }
 

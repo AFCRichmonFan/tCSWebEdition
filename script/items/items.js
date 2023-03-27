@@ -27,14 +27,14 @@ class item{
 }
 
 
-
 class weapon {
-	constructor(t,n,d,r,e,s){
+	constructor(t,n,d,r,e,s,a){
 		this.type = t;
 		this.name = n;
 		this.damage = d;
 		this.rarety = r;
 		this.enchantment = e;
 		this.sprite = s;
+		this.ability = a;
 	}
 }

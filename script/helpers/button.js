@@ -25,7 +25,7 @@ function processButtons(){
 		//some code for the battle
 		else if (phase == 2){
 			if(btn.t == 2) {
-				image(wpnAbl[btn.s],btn.x,btn.y,btn.w,btn.h);
+				image(buttonImages[btn.s],btn.x,btn.y,btn.w,btn.h);
 			}else if (btn.t == 76){
 				image(statusImgs[btn.s],btn.x,btn.y,btn.w,btn.h);
 			} else {

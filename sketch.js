@@ -729,16 +729,15 @@ const battleTemplates = [
 ];
 //enchantment for use on a weapon or armor
 
-//weapon for use in ahero obj
+//weapon for use in a hero obj
 
 //default weapon for when game starts
-var defaultWeapon = new weapon(0,"Village Sword",1,1,0,1);
-var extraWeapon = new weapon(1,"Village Longbow",1,1,0,2);
+var defaultWeapon = new weapon(0,"Village Sword",1,1,0,1,2);
+var extraWeapon = new weapon(1,"Village Longbow",1,1,0,2,1);
 
 //default armor when game starts
 var defaultArmor = new armor(2,"Guard's Chainmail",1,1,0,1);
 var extraArmor = new armor(1,"Guard's Leather",1,1,0,0);
-//weapon or armor recipie for forge list
 
 inventory.push(extraWeapon);
 inventory.push(extraArmor);
@@ -893,7 +892,7 @@ function activateAbility(ability){
 //2 - team dmg
 //3 - single enemy stat 
 //4 - enemy team stat
-//5 - user stat statID, %mult
+//5 - user stat statID, 
 //6 - team stat
 //7 - teamate stat
 
@@ -907,7 +906,7 @@ function activateAbility(ability){
 //7 - SPD
 //8 - Heal
 
-let heroAbilities = [
+let abilityList = [
 		new ability(
 			"Swift Evasion",
 			"Move quickly, avoiding enemy attacks. Increased SPD and DEF by 50% for 2 turn.",
@@ -918,13 +917,21 @@ let heroAbilities = [
 			]
 		),
 		new ability(
-                        "Charge",
-                        "Charge at an enemy. 50% chance to inflict the PAR effect for 2 turns.",
-                        1,
-                        [
-                                new chunk(6, 3, 2, 2, 0.5),
-                        ]
-                ),
+            "Charge",
+            "Charge at an enemy. 50% chance to inflict the PAR effect for 2 turns.",
+            1,
+            [
+            	new chunk(6, 3, 2, 2, 0.5),
+            ]
+        ),
+		new ability(
+            "Hunker Down",
+            "Hunkers down and increases DEF by 75% for 2 turns",
+            0,
+            [
+            	new chunk(2, 6, 2, 0.75),
+            ]
+        ),
 
 ];
 
@@ -1089,11 +1096,11 @@ var mapBGImages = [];
 //default to copy 
 //mapBGImages.push("");
 
-mapBGImages.push("https://www.myteklab.com/apps/tileeditor/screenshots/3887.png");
+mapBGImages.push("https://www.myteklab.com/apps/tileeditor/screenshots/48453.png");
 
-mapBGImages.push("https://www.myteklab.com/apps/tileeditor/screenshots/3113.png");
+mapBGImages.push("https://www.myteklab.com/apps/tileeditor/screenshots/48453.png");
 
-mapBGImages.push("https://www.myteklab.com/apps/tileeditor/screenshots/3887.png");
+mapBGImages.push("https://www.myteklab.com/apps/tileeditor/screenshots/48453.png");
 
 var menuBackground = "https://www.myteklab.com/user_assets/930-NewFile-6266ce9ca7e54.png";
 
@@ -1132,7 +1139,7 @@ heroCombatSprites.push(
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonFloor2-6369769e16a98.png'));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonWallVert-63c98283a18fe.png'));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonDoor-6392642d6136b.png'));
-	mapImages.push(new mapImg('https://www.myteklab.com/apps/tileeditor/screenshots/4274.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/apps/tileeditor/screenshots/48840.png'));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-pixelart-project-63c856966d222.png'));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-pixelart-project-63c858b1bbe8a.png'));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonWall-63c9843924dfd.png'));
@@ -1520,338 +1527,69 @@ function draw() {
 
 	phase = 3;
 
+	//battle phase
 } else if (phase == 2){
 
+	//if we aren't on the victory screen:
 	if(combatPhase != 6){
 			
-      push();
-			translate(20,250);
+		//load the hero and enemy sprites
+    	displayBattleSprites();
 
-      image(heroCombatSprites[combatHero.sprite][0][Math.round(combatHero.tick)],
-				0,0,200,200);
+		//display any of our battle sprites
+		displayEffects();
 
-        fill('red');
-        rect(85,240,80,10);
-        
-        fill('green');
-        if(combatHero.hp > 0) rect(85,240,80 * (combatHero.hp/combatHero.hpMax),10);
-        
-        textSize(15);
-        fill('black');
-        text(combatHero.name,85,230);
+	 	
 
-
-        combatHero.tick += heroCombatSprites[combatHero.sprite][2] / 60;
-        if(combatHero.tick > heroCombatSprites[combatHero.sprite][1]) combatHero.tick = 0;
-			
-      pop();
-
-      //battleStatBlock(combatHero,250,500);
-			//battleStatBlock(sideHero1,400,500);
-			if(heroSquad[2] > 0) battleStatBlock(sideHero2,550,500);
-		for(var i in enemies){
-
-			//battleStatBlock(enemies[i],250+(150*i+1),600,btn.y);
-			e = enemies[i];
-      var p = 0;
-      if(i == 1) p += 40;
-
-			push();
-
-			translate(220 + 140 * i,75 + p);
-
-        fill('red');
-        rect(50,-20,80,10);
-        
-        fill('green');
-        if(e.hp > 0) rect(50,-20,80 * (e.hp/e.hpMax),10);
-        
-        textSize(15);
-        fill('black');
-        text(e.name + " Lv: " + e.level,50,-30);
-
-			image(enemySprites[e.sprite][0][Math.round(e.tick)],
-				0,0,175,175);
-
-			var timer = enemySprites[e.sprite][1];
-			var speed = enemySprites[e.sprite][2] / 60;
-
-			e.tick += speed;
-
-			if(e.tick > timer) e.tick = 0;
-
-			pop();
-		}
-
-		
-		if(combatHero.effects.length > 3){
-			fill(0);
-			textSize(20);
-			text("+" + (combatHero.effects.length-4),355,575);
-		}
-
-		processButtons();
-		fill(50);
-		rect(5,615,75,(
-			(75/4)*combatHero.abCooldown
-		),10);
+		//display buttons
+			processButtons();
 		
 		
-		if(combatHero.ab1Cool > 0) rect(170,615,75,(75/4)*combatHero.ab1Cool,10);
-		if(combatHero.ab2Cool > 0) rect(170,525,75,(75/4)*combatHero.ab2Cool,10);
+		
 	}
 
 	//if waiting for imput or wating for target
 	if(combatPhase == 0 || combatPhase == 1){
 	//checks for btn hover/clicks
 		
-		//wait for player imput
+		//wait for type of action on the turn
 		if(combatPhase == 0){
-			switch(imput){
-				//back out of combat
-				case 1:
-					combatImput = 1;
-					combatPhase = 1;
-					targetType = 1;
-					break;
-					//weapon ability
-				case 2: 
-					if(combatHero.abCooldown == 0){
-						Ability = heroData[heroSquad[0]].wpn.type;
-						combatImput = 2;
-						combatPhase = 1;
-						break;
-					} else {
-						console.log("Please wait for the cooldown to expire!");
-						break;
-					}
+			
+			//display battle cooldowns
+			displayAbilityData();
+			//when a selection is made
+			if(bc([1,2,3,6])){
 
-				case 3: 
-					//combat ability 1
-					if(combatHero.ab1Cool == 0){
-						Ability = heroAbilities[combatHero.ability1];
-						combatImput = 3;
-						combatPhase = 1;
-						targetType = Ability.targetType;
-					}
-	
-					break;
-
-				case 4:
-					//combat ability 2
-					/*abUsed = 1;
-					if(combatHero.ab2Cool == 0){
-						Ability = combatHero.ability2;
-						combatImput = 3;
-						combatPhase = 1;
-						targetType = Ability.targetType;
-
-					}*/
-	
-					break;
-				case 6:
-
-					combatImput = 6;
-					combatPhase = 1;
-
-					break;
-				}
-
-			//wait for player target imput
-		} else if(combatPhase == 1){
-
-			if(combatImput == 1){ //attack
-				switch(imput){
-					//case 0:
-						//phase=3;
-						//loadMapTiles();
-						//break;
-
-					case 10:
-						combatPhase=2;
-						unsortedTurnOrder.push(
-							new turnImput(combatImput,combatHero,
-								enemies[0],combatHero.name + " attacks" + enemies[0].name));
-						break;
-					case 11:
-						combatPhase=2;
-						unsortedTurnOrder.push(
-							new turnImput(combatImput,combatHero,
-								enemies[1],combatHero.name + "attacks " + enemies[1].name));
-						break;
-					case 12:
-						combatPhase=2;
-						unsortedTurnOrder.push(
-							new turnImput(combatImput,combatHero,
-								enemies[2], combatHero.name + " attacks" + enemies[2].name));
-						break;
-				}
-			} else if (combatImput == 2){
-					switch (Ability){
-						case 0:
-							if(imput == 7){
-								console.log("hero selected defensive stance");
-								unsortedTurnOrder.push(
-									new turnImput(2,combatHero,combatHero, 
-									combatHero.name + " uses defensive stance"));
-								combatPhase =2;
-							}
-							break;
-						case 1:
-							if(imput == 7){
-								console.log("hero selected Charge");
-								unsortedTurnOrder.push(
-									new turnImput(2,combatHero,combatHero, 
-									combatHero.name + " uses Charge"));
-								combatPhase =2;
-							}
-							break;
-						case 2:
-							if(imput == 7){
-								console.log("hero selected Overwatch");
-								unsortedTurnOrder.push(
-									new turnImput(2,combatHero,combatHero, 
-									combatHero.name + " uses Overwatch"));
-								combatPhase =2;
-							}
-							break;
-						case 3:
-							if(bc([10,11,12])){
-								console.log("hero selected Whirlwind");
-								unsortedTurnOrder.push(
-									new turnImput(2,combatHero,enemies[imput-9], 
-									combatHero.name + "uses Whirlwind"));
-								combatPhase =2;
-							}
-							break;
-						case 4:
-							if(bc([10,11,12])){
-								console.log("hero selected Chip Away");
-								unsortedTurnOrder.push(
-									new turnImput(2,combatHero,enemies[imput-10], 
-									combatHero.name + "uses Chip Away"));
-								combatPhase =2;
-							}
-							break;
-					}
+				//move to target selection
+				combatPhase = 1;
 				
-			} else if (combatImput == 3) {
-				switch(targetType) {
-						//self
-					case 0:
-						if(imput == 7){
-							console.log("hero selected an ability");
-							unsortedTurnOrder.push(
-								new turnImput(3,combatHero,combatHero, 
-								combatHero.name + " uses " + Ability.name));
-								combatPhase =2;
-						}
+				//prepare for the target selection
+				actionSelection(imput);
 
-						break;
-						//single enemy target
-					case 1:
-						if(bc([10,11,12])){
-							console.log("hero selected an ability");
-							unsortedTurnOrder.push(
-								new turnImput(3,combatHero,enemies[imput-10], 
-								combatHero.name + " uses " + Ability.name));
-								combatPhase =2;
-							}
-						break;
+				console.log("hello world!");
 
-						//single teammate
-					case 2:
-
-						if(bc([8,9])){
-							if(imput == 8) { var tg = sidehero1} else {var tg = sideHero2;}
-                                                        console.log("hero selected an ability");
-                                                        unsortedTurnOrder.push(
-                                                                new turnImput(3,combatHero,tg,
-                                                                combatHero.name + " uses " + Ability.name));
-								combatPhase =2;
-                                                        }
-						break;
-
-						//enemy team
-					case 3:
-						if(bc([10,11,12])){
-                                                        console.log("hero selected an ability");
-                                                        unsortedTurnOrder.push(
-                                                                new turnImput(3,combatHero,"enemyTeam",
-                                                                combatHero.name + " uses " + Ability.name));
-								combatPhase =2;
-                                                        }
-						break;
-
-						//hero team
-					case 4:
-						if(bc([7,8,9])){
-                                                        console.log("hero selected an ability");
-                                                        unsortedTurnOrder.push(
-                                                                new turnImput(3,combatHero,"heroTeam",
-                                                                combatHero.name + " uses " + Ability.name));
-								combatPhase =2;
-                                                        }
-						break;
-
-						//hero teammates
-					case 5:
-						if(bc([8,9])){
-                                                        console.log("hero selected an ability");
-                                                        unsortedTurnOrder.push(
-                                                                new turnImput(3,combatHero,"teammates",
-                                                                combatHero.name + " uses " + Ability.name));
-								combatPhase =2;
-                                                        }
-						break;
-				}
-
-
-		} else if (combatImput == 6){
-				//run code
-
-				console.log("You ran away.")
-				
-				//push an entry to unsortedTurnOrder (see combatImput == 1)
-				//makse sure the first param is a 6 (that tells us that we r trying to run)
-				//just use enemy[0] as our target since we don't really have one
-				//for the msg do whatever you think!
-
-                                                                unsortedTurnOrder.push(
-                                                                        new turnImput(6,combatHero,enemies[0],
-                                                                        combatHero.name + " trys to run away!"));
-
-				combatPhase = 2;
-				
 			}
 
-	}
+			//wait for player to select target for
+		} else if(combatPhase == 1){
 
-	if(combatPhase == 1){
-	push();
+			//target selection GUI
+			displayTargets(targetType);
 
-		text("Choose your target",300,450);
-
-		fill(0,0,0,0);
-		stroke(200, 20, 20);
-		strokeWeight(10);
-		
-
-		//gray out the requiered combat blocks
-		switch (targetType) {
-				
-
+			//when a button is pressed
+			if(imput != 0){
+				if(checkTargetSelection(targetType)){ //if the player's target selection is legal
+					addTurn(combatImput); //add a turn based on the user's action and target selections
+				}
+			}
 		}
 
-		//place red squares around elligable targets
-				pop();
-	}
+		//runs AI for the other heros and enemies
 	} else if(combatPhase == 2){
-		if(sideHero1.hp >0){
-		runAI(sideHero1);}
+		if(sideHero1.hp >0) runAI(sideHero1);
+		
 		for(var i in enemies){
-			if(enemies[i].hp > 0){
-			runAI(enemies[i]);}
+			if(enemies[i].hp > 0) runAI(enemies[i]);
 		}
 	
 		for(var i in unsortedTurnOrder){

@@ -2,13 +2,13 @@
 function loadBattleGui(){
 	clearButtons();
 	Buttons.push( new Button(25,525,300,75,1,0,"Attack",false));
-	Buttons.push( new Button(25,615,300,75,2,0,abilityList[combatHero.og.wpn.ability].name,true, abilityList[combatHero.og.wpn.ability].disc));
+	Buttons.push( new Button(25,615,300,75,2,0,abilityList[combatHero.og.wpn.ability].name,false, abilityList[combatHero.og.wpn.ability].disc));
 	Buttons.push( new Button(375,525,300,75,3,5,abilityList[combatHero.ability1].name
-		,true,
+		,false,
 		abilityList[combatHero.ability1].disc));
 //	Buttons.push( new Button(170,615,75,75,4,0,combatHero.ability2.name,true,combatHero.ability2.disc));
 	//Buttons.push( new Button(375,525,300,75,5,0,"Items",true));
-	Buttons.push( new Button(375,615,300,75,6,5,"Run",true));
+	Buttons.push( new Button(375,615,300,75,6,5,"Run",false));
 
 
 
@@ -42,20 +42,31 @@ function displayAbilityData(){
 
 		textSize(25);
 		fill(0);
-		text("Attack",115,525 + 25);
-		text(abilityList[combatHero.og.wpn.ability].name,115,625 + 15);
-
-		image(buttonImages[0],25,525,75,75);
+		text("Attack",45,525 + 25);
+		text("Run",395,625 + 15);
+		
+		text(abilityList[combatHero.og.wpn.ability].name,45,625 + 15);
+		text(abilityList[combatHero.ability1].name,395,525 + 25);
 		
 		textSize(15);
-		text("Attack an enemy with your \n weapon",115,525 + 50);
-		text(abilityList[combatHero.og.wpn.ability].disc,115,625 + 40);
+		text("Attack an enemy with your \n weapon",45,525 + 50);
+		text("Attempt to leave combat",395,615 + 50);
+		text(abilityList[combatHero.og.wpn.ability].disc,45,625 + 40);
+		text(abilityList[combatHero.ability1].disc,395,525 + 50);
 }
 
 function displayBattleSprites(){
 
 	push();
-			translate(20,250);
+	
+	fill('black');
+
+		image(combatBackgrounds[0], 0,0,700,515);
+		
+		fill('tan');
+		rect(0,515,700,300);
+		
+		translate(20,250);
 
       image(heroCombatSprites[combatHero.sprite][0][Math.round(combatHero.tick)],
 				0,0,200,200);
@@ -68,7 +79,10 @@ function displayBattleSprites(){
         
         textSize(15);
         fill('black');
+		textSize(20);
         text(combatHero.name,85,230);
+
+		
 
 
         combatHero.tick += heroCombatSprites[combatHero.sprite][2] / 60;
@@ -93,7 +107,7 @@ push();
         fill('green');
         if(e.hp > 0) rect(50,-20,80 * (e.hp/e.hpMax),10);
         
-        textSize(15);
+        textSize(20);
         fill('black');
         text(e.name + " Lv: " + e.level,50,-30);
 
@@ -116,7 +130,8 @@ function displayTargets(type){
 	push();
 	
 	fill('black');
-	text("Choose your target:",500,100);
+	textSize(30);
+	text("Choose your target",200,600);
 	
 	fill(0,0,0,0);
 	stroke('red');
@@ -151,7 +166,7 @@ function loadBattleStats(){
 				pw = efc.power * 100 + "%";
 			}
 			if(efc.time < 0) time = 'Permanent';
-				Buttons.push(new Button(270+i*20,557,20,20,76,
+				Buttons.push(new Button(50+i*20,450,20,20,76,
 					efc.type,efc.name,true, "Power: " + pw,"Remaining turns: " + time));
 		}
 	}
@@ -166,7 +181,7 @@ function loadBattleStats(){
 					pw = (efc.power * 100) + "%";
 					break;
 			};
-			Buttons.push(new Button(e*100 + 270+i*20,657,20,20,76,
+			Buttons.push(new Button(e*100 + 270+i*20,240,20,20,76,
 				efc.type,efc.name,true, "Power: " + pw,"Remaining turns: " + efc.time));
 		}
 	}

@@ -909,7 +909,7 @@ function activateAbility(ability){
 let abilityList = [
 		new ability(
 			"Swift Evasion",
-			"Move quickly, avoiding enemy attacks. Increased SPD and DEF by 50% for 2 turn.",
+			"Move quickly, avoiding enemy attacks. \n Increased SPD and DEF by 50% for 2 turn.",
 			0,
 			[
 				new chunk(2, 5, 2, 0.5),
@@ -926,7 +926,7 @@ let abilityList = [
         ),
 		new ability(
             "Hunker Down",
-            "Hunkers down and increases DEF by 75% for 2 turns",
+            "Hunkers down and increases \n DEF by 75% for 2 turns",
             0,
             [
             	new chunk(2, 6, 2, 0.75),
@@ -1110,8 +1110,11 @@ var enemySprites = [];
 
 var heroCombatSprites = [];
 
-function preload() {
+var combatBackgrounds = [];
 
+function preload () {
+
+	myFont = loadFont('');
 
 heroCombatSprites.push(
   
@@ -1149,6 +1152,7 @@ heroCombatSprites.push(
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonDooropen-63d19c64863c3.png'));
 	//mapImages.push(new mapImg(''));
 	
+	combatBackgrounds.push("https://www.myteklab.com/user_assets/930-DungeonBatlteBackground-6421ebdb3de1d.png");
  
 
 	soundSystem.add('Battle','music/Battle_theme.mp3');
@@ -1156,6 +1160,10 @@ heroCombatSprites.push(
 
 	for(var i in mapImages){
 		mapImages[i].img = loadImage(mapImages[i].link);
+	}
+
+	for(var i in combatBackgrounds){
+		combatBackgrounds[i] = loadImage(combatBackgrounds[i]);
 	}
 
 	for(var i in mapBGImages){

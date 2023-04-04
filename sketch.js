@@ -1114,7 +1114,7 @@ var combatBackgrounds = [];
 
 function preload () {
 
-	myFont = loadFont('');
+	//myFont = loadFont('VT323');
 
 heroCombatSprites.push(
   
@@ -1448,6 +1448,8 @@ function keyReleased() {
 }
 //sets up the canvas size
 function setup() {
+
+	textFont('VT323');
 
 	for(var i in mapImages){
 		img = mapImages[i];

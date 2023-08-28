@@ -87,9 +87,11 @@ let newObjects = [];
 let sideQuests = [
 	new quest (
 		//the main game quest!
-		'Main Story',
+		'Chapter 1 - Out of Prision',
 		[
-			"Nothing to do. Check back later!"
+			"Escape Prision Cell",
+			"",
+
 		],
 		[],
 		1000000
@@ -1035,21 +1037,15 @@ tiles[4][8].objs.push(
 let sayNothing = new chatChunk (['...'],0,0),
 
 //overworld x, y, and rotation vars
-x = 450;
-y = 200;
+x = 150;
+y = 150;
 r = 0;
 
 //check x-y vars for overworld
 cx = 0;
 cy = 0;
 
-class checkPoint {
-	constructor(){
-		this.x = 0;
-		this.y = 0;
-		this.triggered = false;
-	}
-}
+
 
 let checkPoints = {
 	right: new checkPoint,
@@ -1061,7 +1057,7 @@ let checkPoints = {
 
 //overworld map positions
 mx = 0;
-my = 1;
+my = 0;
 
 
 let testData = new gameSave();
@@ -1596,7 +1592,7 @@ function draw() {
 
 		//runs AI for the other heros and enemies
 	} else if(combatPhase == 2){
-		if(sideHero1.hp >0) runAI(sideHero1);
+		//if(sideHero1.hp >0) runAI(sideHero1);
 		
 		for(var i in enemies){
 			if(enemies[i].hp > 0) runAI(enemies[i]);
@@ -1734,10 +1730,10 @@ function draw() {
 						case 4:
 							combatHero.effects.push(new effect(chunk.param1,
 								Ability.name,chunk.param3,chunk.param2,0));
-							sideHero1.effects.push(new effect(chunk.param1,
-								Ability.name,chunk.param3,chunk.param2,0));
-							sideHero2.effects.push(new effect(chunk.param1,
-								Ability.name,chunk.param3,chunk.param2,0));
+							//sideHero1.effects.push(new effect(chunk.param1,
+								//Ability.name,chunk.param3,chunk.param2,0));
+							//sideHero2.effects.push(new effect(chunk.param1,
+								//Ability.name,chunk.param3,chunk.param2,0));
 							break;
 						case 5:
 								for(var i in enemies){
@@ -1774,13 +1770,13 @@ function draw() {
 				var totalEnemySpd = 0;
 				var totalTeamSpd = hero.spd;
 
-				if (sideHero1 != 1) {
-    				totalTeamSpd += sideHero1.spd;
-				}
+				//if (sideHero1 != 1) {
+    				//totalTeamSpd += sideHero1.spd;
+				//}
 				
-				if (sideHero2 != 2) {
-				totalTeamSpd += sideHero2.spd;
-				}
+				//if (sideHero2 != 2) {
+				//totalTeamSpd += sideHero2.spd;
+				//}
 				
 				for (var i in enemies) {
 					console.log(enemies[i].spd);
@@ -1924,10 +1920,10 @@ function draw() {
 	checkPoints.right.y = y;
 	
 	checkPoints.up.x = x;
-	checkPoints.up.y = y - 5;
+	checkPoints.up.y = y - 15;
 	
 	checkPoints.down.x = x;
-	checkPoints.down.y = y + 28.5;
+	checkPoints.down.y = y + 20;
 
 	
 	var te = "false";
@@ -1945,7 +1941,11 @@ function draw() {
   
     var hasColided = false;
 	 
-    var o = newTile.objs[obj]	
+    var o = newTile.objs[obj]
+
+	if(o.t == 2){
+		o.move();
+	}
 
 		for(var i in checkPoints){
 			var c = checkPoints[i];
@@ -2007,7 +2007,7 @@ function draw() {
 			//break;
 		}else{
 			te = "false";}
-		text(te,200,100);
+		//text(te,200,100);
 	}
 	
 		
@@ -2087,7 +2087,8 @@ function draw() {
 	//x=constrain(x,20,380);
 	//y=constrain(y,20,380);
 	
-	text(mx + " - " + my,100,100);
+	//displays map cors on screen/c
+	//text(mx + " - " + my,100,100);
 
 	//
 	//Display player and check particle
@@ -2102,7 +2103,7 @@ function draw() {
 	for(var i in checkPoints){
 		cx = checkPoints[i].x;
 		cy = checkPoints[i].y;
-		cParticle(cx,cy);
+		//cParticle(cx,cy);
 	}
 	
 

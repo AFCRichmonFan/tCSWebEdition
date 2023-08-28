@@ -177,11 +177,11 @@ class mapObj{
 		this.yVelo = 0;
 
 		this.checkPoints = {
-			//right: new checkPoint,
-			//up: new checkPoint,
-			//down: new checkPoint,
-			//left: new checkPoint,
-	};
+			right: new checkPoint,
+			up: new checkPoint,
+			down: new checkPoint,
+			left: new checkPoint
+		};
 
 		this.h =h;
 		this.w =w;
@@ -202,30 +202,58 @@ class mapObj{
 
 	move () {
 		//update check points locations
+
 		this.moveCheckPoints();
-
-		//update velocities
-		if(this.x > x){
-			this.xVelo -= speedVelo * 0.5;
-		} else {
-			this.xVelo += speedVelo * 0.5;
+		
+		for(var i in this.checkPoints){
+			var c = this.checkPoints[i];
+			ellipse(c.x, c.y,5);
+			for(var j in newTile.objs){
+				var obj = newTile.objs[j];
+				//
+				
+				//console.log(c);
+				if(colision(obj,c)) {
+					this.checkPoints[i].triggered = true;
+				} else {
+					
+				}
+			}
 		}
+		
+		if(this.x > x && !this.checkPoints.right.triggered){
+			this.x --;
+		} else if(!this.checkPoints.left.triggered) {
+			this.x ++;
+		}
+		
+		//if enemy y is below player y and not against upper wall
+		if (this.y > y  && !this.checkPoints.up.triggered){ 
+			//if enemy up check is triggered, move enemy down to move off the obj
+			this.y --;
 
+			//if enemy is above player and not against lower wall
+		} else if (!this.checkPoints.down.triggered){
+			//this.checkPoints[i].triggered = false;
+			this.checkPoints.up.triggered = false;
 
+			//move enemy up
+			this.y ++;
+		}
 	}
 
 	moveCheckPoints () {
-		this.checkPoints.left.x = this.x - this.w/2;
-		this.checkPoints.left.y = this.y;
+		this.checkPoints.left.x = this.x - this.w / 4;
+		this.checkPoints.left.y = this.y + this.h / 2;
 		
-		this.checkPoints.right.x = this.x + this.w * 1.5;
-		this.checkPoints.right.y = this.y;
+		this.checkPoints.right.x = this.x + this.w;
+		this.checkPoints.right.y = this.y + this.h / 2;
 		
-		this.checkPoints.up.x = this.x;
-		this.checkPoints.up.y = this.y - this.h / 2;
+		this.checkPoints.up.x = this.x + this.w / 2;
+		this.checkPoints.up.y = this.y;
 		
-		this.checkPoints.down.x = this.x;
-		this.checkPoints.down.y = this.y + this.h * 1.5;
+		this.checkPoints.down.x = this.x + this.w / 2;
+		this.checkPoints.down.y = this.y + this.h;
 	}
 }
 

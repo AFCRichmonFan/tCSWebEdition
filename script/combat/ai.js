@@ -11,6 +11,9 @@ function runAI(entity){
 			if(tries > 5) {ehp = 5;clear = false;}
 		}
 	} else{
+		tar = combatHero;
+
+		/*
 		while(ehp <= 0){
 			tries ++;
 		switch(round(random(1,2))){
@@ -24,7 +27,8 @@ function runAI(entity){
 			break;
 		}
 			if(tries > 5) {ehp = 5;tar = true;}
-		}
+		}\
+		*/
 		
 	}
 	if(clear){

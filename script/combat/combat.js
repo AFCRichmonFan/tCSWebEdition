@@ -62,11 +62,11 @@ function generateBattle(){
 	}
 
 	if(heroSquad[1] != -1){
-		sideHero1 = new combatEntity(heroData[heroSquad[1]],0);
+		//sideHero1 = new combatEntity(heroData[heroSquad[1]],0);
 	}
 	
 	if(heroSquad[2] != -1 ){
-		sideHero2 = new combatEntity(heroData[heroSquad[2]],0);
+		//sideHero2 = new combatEntity(heroData[heroSquad[2]],0);
 	}
 	
 	loadBattleGui();

@@ -98,7 +98,7 @@ class hero{
 		var f = (this.hp+20) * this.level + bff;
 
 		if(f < 0) f = 1;
-		return f;
+		return f * 4;
 
 	}
 	LevelCalculations(){

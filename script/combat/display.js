@@ -92,7 +92,7 @@ function displayBattleSprites(){
 
       //battleStatBlock(combatHero,250,500);
 			//battleStatBlock(sideHero1,400,500);
-			if(heroSquad[2] > 0) battleStatBlock(sideHero2,550,500);
+			//if(heroSquad[2] > 0) battleStatBlock(sideHero2,550,500);
 		for(var i in enemies){
 push();
 			//battleStatBlock(enemies[i],250+(150*i+1),600,btn.y);

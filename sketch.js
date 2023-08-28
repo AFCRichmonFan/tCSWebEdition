@@ -90,7 +90,9 @@ let sideQuests = [
 		'Chapter 1 - Out of Prision',
 		[
 			"Escape Prision Cell",
-			"",
+			"Free Mothi",
+			"Obtain Dungeon Key",
+			"Explore Dungeon",
 
 		],
 		[],
@@ -1148,9 +1150,10 @@ heroCombatSprites.push(
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonDooropen-63d19c64863c3.png'));
 	//mapImages.push(new mapImg(''));
 	
-	combatBackgrounds.push("https://www.myteklab.com/user_assets/930-DungeonBatlteBackground-6421ebdb3de1d.png");
- 
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-EthicngontheWall-64ecc74b3f6e2.png'));
 
+	combatBackgrounds.push("https://www.myteklab.com/user_assets/930-DungeonBatlteBackground-6421ebdb3de1d.png");
+	
 	soundSystem.add('Battle','music/Battle_theme.mp3');
 	soundSystem.add('Forest','music/Rocky_forest_theme.mp3');
 
@@ -1334,6 +1337,7 @@ function keyReleased() {
 		} catch {}
 			//console.log(binds[key]);
 			if(binds[key] == 'interact' && press){
+				console.log(shopOver);
 				if(menu > 0){
 					if(menu == 11){
 						return;
@@ -1361,7 +1365,8 @@ function keyReleased() {
 					}
 					showCat = false;
 					menu = shopOver;
-					if(menu == 11){
+					if(shopOver == 11){
+						console.log('talk to npc');
 
 						//set our current chunk to our NPC's first chunk in case the other checks fail
 						currentChunk = sayNothing;
@@ -1372,6 +1377,7 @@ function keyReleased() {
 							//grab that chunk
 							chunkI = currentNPC.chatChunks[i];
 							
+							console.log(currentNPC);
 							//if we have reacher a minimum point in another quest
 							if(chunkI.minimum <= sideQuests[chunkI.quest].step){
 								
@@ -1936,7 +1942,8 @@ function draw() {
     rect(100,50,50,50);
   }
 
-	
+  shopOver = 0;
+
   for(var obj in newTile.objs){
   
     var hasColided = false;
@@ -1953,7 +1960,6 @@ function draw() {
       if(colision(o,c) && o.t > 0) {
 				checkPoints[i].triggered = true;
 				hasColided = true;
-        console.log('hit ' + i);
 			}
 		}
 
@@ -1988,13 +1994,14 @@ function draw() {
 				if (newTile.objs[obj].t == 11){ //NPC
 						currentNPC = newTile.objs[obj];
 					shopOver = 11;
+					console.log(shopOver);
 					msgDisplay(newTile.objs[obj].name );
 				}
 				if (newTile.objs[obj].t == 12){ //NPC
 						//currentNPC = newTile.objs[obj];
 						currentNPC = [newTile.objs[obj].name, newTile.objs[obj].chatChunks];
 					shopOver = 12;
-					msgDisplay('Door' );
+					msgDisplay();
 				}
 			te = "true";
 			var stopPlayer = true;
@@ -2016,7 +2023,6 @@ function draw() {
 
 
 	//detects key presses and moves player
-	shopOver = 0;
 		if(menu == 0 && phase == 3){
 			if(keyImput.left && xVelo > -1*maxVelo) xVelo -= speedVelo;
 			if(keyImput.right && xVelo < maxVelo) xVelo += speedVelo;

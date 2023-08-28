@@ -23,7 +23,7 @@ tiles[0][0].objs.push(
 ); //outline of jailer's room
 tiles[0][0].objs.push( 
   	 new mapObj(200,125,100,25,1,11), 
- 	 new mapObj(200,25,100,25,1,11), 
+ 	 new mapObj(200,25,100,25,0,11), 
  	 new mapObj(300,25,100,25,1,11), 
  	 new mapObj(300,125,100,25,1,11), 
  	 new mapObj(400,25,100,25,1,11), 
@@ -39,10 +39,30 @@ tiles[0][0].objs.push(
  	 new mapObj(500,200,100,100,1,9),
  	 new mapObj(100,200,100,100,0,5),
  	 new mapObj(200,200,100,100,0,13),
- 	 new mapObj(300,200,100,100,0,5),
+ 	 new mapObj(300,200,100,100,8,5),
  	 new mapObj(400,200,100,100,0,5),
  	 new mapObj(500,200,100,100,0,5),
+	new mapObj(125,50,50,50,11,14,"Etching on Wall",
+	  	[ //array of chat chunks
+			new chatChunk(
+				["The bricks to your left are loose, you should be \n able to go through them"],0
+			)
+		]
+	), 
 );//horizontal jail wall and doors
+
+/*
+class chatChunk {
+	constructor(t,m, q=0,u = -1,unlock=false){
+		this.texts = t;
+		this.minimum = m;
+		this.quest = q;
+		this.up = u;
+		this.unlock = unlock;
+		
+	}
+}
+*/
 
 tiles[0][0].objs.push(
   	 new mapObj(0,600,100,100,[1,180],4),

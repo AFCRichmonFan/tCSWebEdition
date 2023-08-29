@@ -48,7 +48,8 @@ tiles[0][0].objs.push(
 				["The bricks to your left are loose, you should be \n able to go through them"],0
 			)
 		]
-	), 
+	),
+	new mapObj(100,500,100,100,1,15), //gate blocking hall south
 );//horizontal jail wall and doors
 
 /*

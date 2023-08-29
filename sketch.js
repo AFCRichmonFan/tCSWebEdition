@@ -1151,6 +1151,7 @@ heroCombatSprites.push(
 	//mapImages.push(new mapImg(''));
 	
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-EthicngontheWall-64ecc74b3f6e2.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-Gate-64ed611a6703d.png'));
 
 	combatBackgrounds.push("https://www.myteklab.com/user_assets/930-DungeonBatlteBackground-6421ebdb3de1d.png");
 	

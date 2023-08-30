@@ -49,7 +49,13 @@ tiles[0][0].objs.push(
 			)
 		]
 	),
-	new mapObj(100,500,100,100,1,15), //gate blocking hall south
+	new mapObj(100,500,100,100,11,15,"South Gate",
+	[ //array of chat chunks
+	  new chatChunk(
+		  ["It seems the gate is locked..."],0
+	  )
+  ]
+), //gate blocking hall south
 );//horizontal jail wall and doors
 
 /*

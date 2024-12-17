@@ -87,21 +87,20 @@ let newObjects = [];
 let sideQuests = [
 	new quest (
 		//the main game quest!
-		'Chapter 1 - Out of Prision',
+		'Prolouge - Rescue Mothi',
 		[
-			"Escape Prision Cell",
-			"Free Mothi",
-			"Obtain Dungeon Key",
-			"Explore Dungeon",
+			"Escape your cell",
+			"Rescue Mothi",
+			"Unlock the Gate",
 
 		],
 		[],
 		1000000
 	),
 	new quest (
-		'Recruit Stumpy the Stump',
+		'Chapter 1 - Find a Way Out',
 		[
-			'Talk to Stumpy',
+			'Search for an Exit',
 			'Read the signpost',
 			'Report back to Stumpy'
 		],
@@ -109,7 +108,6 @@ let sideQuests = [
 		0,
 		1
 	),
-
 ];
 
 //just sets the main quest to completed
@@ -1062,6 +1060,8 @@ var buttonImages = [];
 var inventoryBG;
 
 var IzsakSprite = "https://www.myteklab.com/user_assets/930-Izsak1-62f7b9984c792.png";
+var MothiSprite = "https://www.myteklab.com/user_assets/930-Izsak1-62f7b9984c792.png";
+
 
 var battleFrame = "";
 
@@ -1140,13 +1140,14 @@ heroCombatSprites.push(
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonWallVert-63c9835495211.png'));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonWallVert-63c986f0d1b20.png'));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSDungeonDooropen-63d19c64863c3.png'));
-	//mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-wearebackiykyk-6761bc348b447.png'));
+
 	
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-EthicngontheWall-64ecc74b3f6e2.png'));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-Gate-64ed611a6703d.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-wearebackiykyk-6761bc348b447.png'));
 
 	combatBackgrounds.push("https://www.myteklab.com/user_assets/930-DungeonBatlteBackground-6421ebdb3de1d.png");
-	mapImages.push(new mapImg(''));
+	//mapImages.push(new mapImg(''));
 	
 	soundSystem.add('Battle','music/Battle_theme.mp3');
 	soundSystem.add('Forest','music/Rocky_forest_theme.mp3');
@@ -1178,6 +1179,7 @@ heroCombatSprites.push(
 	armorI = load(armorI);
 	party = load(party);
 	IzsakSprite = load(IzsakSprite);
+	MothiSprite = load(MothiSprite);
 	statBG = load(statBG);
 	overwatch = load(overwatch);
 	wpnAbl = load(wpnAbl);
@@ -1477,6 +1479,7 @@ function setup() {
 	wpnAbl = sheetify(wpnAbl, 96);
 	party = sheetify(party, 128);
 	IzsakSprite = sheetify(IzsakSprite, 192);
+
 	statusImgs = sheetify(statusImgs, 124);
 	spn = sheetify(spn, 96);
 	statusImgs.push(overwatch);
@@ -1745,10 +1748,10 @@ function draw() {
 					msgDisplay("click " + findBind('interact') + " to enchant!");
 				}
 				if (newTile.objs[obj].t == 11){ //NPC
-						currentNPC = newTile.objs[obj];
+					currentNPC = newTile.objs[obj];
 					shopOver = 11;
 					console.log(shopOver);
-					msgDisplay(newTile.objs[obj].name );
+					msgDisplay(newTile.objs[obj].name);
 				}
 				if (newTile.objs[obj].t == 12){ //NPC
 						//currentNPC = newTile.objs[obj];

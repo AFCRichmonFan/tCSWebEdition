@@ -251,7 +251,8 @@ function detectMenuImput(menuu){
 			) {
 				//move that quest up a step
 				sideQuests[quest].step ++;
-				console.log('progress quest!');
+				//update npc img + type if needed
+				loadMapImgs()
 				sideQuests[quest].complete();
 				addMenuButtons(menu);
 
@@ -812,7 +813,7 @@ function addMenuButtons (menuu){
 			//Buttons.push(new Button(500,330,100,100,46,
 				//heroData[invHero].wpn.sprite+1,heroData[invHero].ar.name,true ));
 
-			Buttons.push(new Button(100,560,75,75,7,0,'Side Quests',true));
+			Buttons.push(new Button(100,560,75,75,7,0,'Quests',true));
 
 			break;
 		case 2:
@@ -1076,6 +1077,7 @@ function displayMenu(menuu){
 			q = sideQuests[currentQuest];
 			obj = q.objectives[q.step];
 
+			text("Active Quest: " + q.title, 50,525);
 			text("Objective: " + obj, 50,550);
 
 			textSize(20);

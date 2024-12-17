@@ -31,6 +31,20 @@ tiles[0][0].objs.push(
  	 new mapObj(500,25,100,25,1,11), 
  	 new mapObj(500,125,100,25,1,11), 
 );//vertical jail cell
+
+//table with key
+tiles[0][0].objs.push( 
+	new mapObj(525,375,75,75,11,[[0,0,16],[0,1,15]],"Table",
+	  	[ //array of chat chunks
+			new chatChunk(
+				["The key lies on the table...\nYou pick it up!"],0,0,0
+			),
+			new chatChunk(
+				["What could that key unlock?"],1,0
+			)
+		]), 
+);
+
 tiles[0][0].objs.push(
   	 new mapObj(100,200,100,100,1,9),
  	 new mapObj(200,200,100,100,0,9),
@@ -40,20 +54,36 @@ tiles[0][0].objs.push(
  	 new mapObj(100,200,100,100,0,5),
  	 new mapObj(200,200,100,100,0,13),
  	 new mapObj(300,200,100,100,8,5),
- 	 new mapObj(400,200,100,100,0,5),
+ 	 new mapObj(400,200,100,100,11,5, "Mothi",
+		[
+			new chatChunk(
+				['"HEY ISZAK, LET ME OUT WOULDA?!?!"','"I think the key is over there."'],0
+			),
+			new chatChunk(
+				['"Thanks! Lets see if we can find a way out of here."'],1,0,1
+			),
+		]
+	),
  	 new mapObj(500,200,100,100,0,5),
 	new mapObj(125,50,50,50,11,14,"Etching on Wall",
 	  	[ //array of chat chunks
 			new chatChunk(
 				["The bricks to your left are loose, you should be \n able to go through them"],0
-			)
+			),
 		]
 	),
-	new mapObj(100,500,100,100,11,15,"South Gate",
+	//CHANGE THIS 300 TO 100
+	new mapObj(300,500,100,100,11,[[0,0,15],[0,3,7,3]],"South Gate",
 	[ //array of chat chunks
 	  new chatChunk(
 		  ["It seems the gate is locked..."],0
-	  )
+	  ),
+	  new chatChunk(
+		["*I should rescure Mothi before adventuring \nout there...*"],0,0
+	),
+	new chatChunk(
+		["You unlock the gate \nand set forth on a great adventure!"],2,0,2,1
+	),
   ]
 ), //gate blocking hall south
 );//horizontal jail wall and doors

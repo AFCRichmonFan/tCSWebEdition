@@ -34,10 +34,15 @@ function loadMapImgs(){
 					} else {
 						var ig;
 						if(typeOf(obj.s) == 'Array'){
-							for(var t in obj.s){
-							ig = obj.s[0][1];
-								if(storyStep >= obj.s[t][0]){
-									ig=obj.s[t][1];
+							//loop though4 each img for the stored obj
+							ig = obj.s[0][2];
+							for(var f in obj.s){
+							//default img
+								igChunk = obj.s[f]
+								if(sideQuests[igChunk[0]].step >= igChunk[1]){
+									ig=igChunk[2];
+									if(igChunk.length == 4)
+										obj.t = f[3]
 								}
 							}
 
@@ -198,6 +203,7 @@ class mapObj{
 
 		this.frames = this.s.frames;
 		this.tick = 0;
+		this.q=q
 	}
 
 	move () {

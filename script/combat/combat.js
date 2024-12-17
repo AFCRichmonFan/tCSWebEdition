@@ -315,3 +315,256 @@ function addTurn(type){
 		break;
 	}
 }
+
+//for use in battle
+function activateAbility(ability){
+	if(ability.type == 1){
+		dealDamage(ability.from,ability.to);
+	} else if(abilityType == 2){
+		
+	}
+}
+
+
+function processPreTurn (){
+			//if(sideHero1.hp >0) runAI(sideHero1);
+		
+			for(var i in enemies){
+				if(enemies[i].hp > 0) runAI(enemies[i]);
+			}
+		
+			for(var i in unsortedTurnOrder){
+				turn = unsortedTurnOrder[i];
+	
+				if(effectSearch(turn.entity,1) > 0){
+					unsortedTurnOder.push(10,turn.entity,turn.entity,turn.entity.name + " was singed from their burn.",0.1);
+				}
+				if(effectSearch(turn.entity,2) > 0){
+					unsortedTurnOder.push(11,turn.entity,turn.entity,turn.entity.name + " was weakened from their poison.",0.1);
+				}
+				if(effectSearch(turn.entity,3) > 0){ //paralyze
+					turn.type == 12;
+					turn.msg == turn.entity + ' is paralyzed, so they are unable to do anything!';
+				}
+			}
+	
+			sortedTurnOrder = unsortedTurnOrder.sort(function(a, b){return a.spd - b.spd});
+			turnsToProcess = sortedTurnOrder.length-1;
+			
+			clearButtons();
+			Buttons.push( new Button(50,550,100,100,14,0,"Next"));
+			loadBattleStats();
+	
+			combatPhase = 3;	
+}
+
+function processTurns() {
+	if(combatTurnPhase == 0){
+		//process turn data
+		
+		//set our turn to the next one
+		currentTurn = sortedTurnOrder[turnsToProcess];
+
+		//start genrating a turn msg
+		var turnMsg = currentTurn.msg;
+
+		//check to see what kind of action is being done
+		
+		//normal attack
+		if(currentTurn.type == 1){
+			var dmg = dealDamage(currentTurn.entity,currentTurn.target);
+			if(dmg < 1) dmg = 1;
+			currentTurn.target.hp -= dmg;
+
+			dmgChecks();
+		}
+		//wpn ability is used
+		if(currentTurn.type == 2){
+				combatHero.abCooldown = 5;
+			switch(Ability){
+				case 0:
+					combatHero.effects.push(new effect(1,"Defensive Stance",0.5,1,0));
+					console.log("activate defensive stance");
+				break;
+				case 1:
+					combatHero.effects.push(new effect(0,"Charge",1,0,0));
+					console.log("activate charge");
+				break;
+				case 2:
+					combatHero.effects.push(new effect(2,"Overwatch",0.5,2,0));
+					console.log("activate overwatch");
+				break;
+				case 3:
+					console.log(enemies);
+					for(var i in enemies){
+						var dmg = 0.5 * dealDamage(enemies[i],currentTurn.target);
+						if(dmg < 1) dmg = 1;
+						enemies[i].hp -= Math.round(dmg);
+						dmgChecks();
+					}
+
+					console.log("activate whirlwind");
+				break;
+				case 4:
+					currentTurn.target.effects.push(new effect(1,"Chip Away",-0.5,1,0));
+					console.log("activate chip away");
+				break;
+			}
+		}
+
+		//hero used an ability
+		if(currentTurn.type == 3){
+			//sets our ab cooldown
+			if(abUsed == 1){
+				combatHero.ab1Cool = 4;
+			 } else {
+				combatHero.ab2Cool = 4;
+			 }
+			abUsed = 0;
+			
+			for(var i in Ability.chunks){
+				var chunk = Ability.chunks[i];
+				
+				switch(chunk.type){
+						//single enemy damage
+					case 0:
+						var dmg = dealDamage(currentTurn.entity,currentTurn.target) 
+							* chunk.param1;
+										if(dmg < 1) dmg = 1;
+										currentTurn.target.hp -= dmg;
+										dmgChecks();
+						break;
+						//enemy team damage
+					case 1:
+						for(var i in enemies){
+							var dmg = dealDamage(currentTurn.entity,eneies[i])
+							* chunk.param1;
+										
+							if(dmg < 1) dmg = 1;
+											eneemies[i].hp -= dmg;
+											dmgChecks();
+						}
+						break;
+						//user status condition
+					case 2:
+						combatHero.effects.push(new effect(chunk.param1,
+							Ability.name,chunk.param3,chunk.param2,0));
+						break;
+						//user status condition
+					case 3:
+						currentTurn.target.effects.push(new effect(chunk.param1,
+							Ability.name,chunk.param3,chunk.param2,0));
+						break;
+						//user status condition
+					case 4:
+						combatHero.effects.push(new effect(chunk.param1,
+							Ability.name,chunk.param3,chunk.param2,0));
+						//sideHero1.effects.push(new effect(chunk.param1,
+							//Ability.name,chunk.param3,chunk.param2,0));
+						//sideHero2.effects.push(new effect(chunk.param1,
+							//Ability.name,chunk.param3,chunk.param2,0));
+						break;
+					case 5:
+							for(var i in enemies){
+							enemies[i].effects.push(new effect(chunk.param1,
+								Ability.name,chunk.param3,chunk.param2,0));
+							}
+						break;
+						//user status condition w/ a chance to enflict
+					case 6:
+						if(Math.random() <= chunk.param4){
+							currentTurn.target.effects.push(new effect(chunk.param1,
+								Ability.name,chunk.param3,chunk.param2,0));
+						}
+						break;
+				}
+
+			}
+
+		}
+
+		//load gui
+		clearButtons();
+		Buttons.push( new Button(50,500,100,100,14,0,"Next"));
+		loadBattleStats();
+		
+		//move to displaying the data that was just processed
+		combatTurnPhase = 1;
+		
+		if(currentTurn.type == 6){
+			//insert a console log
+			console.log("You tried to run away.")
+
+			//here's our main logic
+			var totalEnemySpd = 0;
+			var totalTeamSpd = hero.spd;
+
+			//if (sideHero1 != 1) {
+				//totalTeamSpd += sideHero1.spd;
+			//}
+			
+			//if (sideHero2 != 2) {
+			//totalTeamSpd += sideHero2.spd;
+			//}
+			
+			for (var i in enemies) {
+				console.log(enemies[i].spd);
+				totalEnemySpd += enemies[i].spd;
+			}
+
+			if (totalTeamSpd > totalEnemySpd) {
+				phase = 3;
+				clearButtons();
+				console.log("You ran away.");
+			}
+		}
+
+		if(currentTurn.type == 10){//deal burning damage
+			var dmg = (10 * effectSearch(currentTurn.entity, 1) 
+				/ effectSearch(currentTurn.entity, 9))
+				- (currentTurn.entity.def / 5);
+			if(dmg < 1) dmg = 1;
+			currentTurn.target.hp -= dmg;
+
+			dmgChecks();
+		}
+		if(currentTurn.type == 11){//deal posion damage
+			var dmg = (5 * effectSearch(currentTurn.entity, 2) 
+				/ effectSearch(currentTurn.entity, 10))
+				;
+			if(dmg < 1) dmg = 1;
+			currentTurn.target.hp -= dmg;
+
+			dmgChecks();
+		}
+
+		//make sure buttons appear
+		processButtons();
+	}
+
+	if(combatTurnPhase == 1){
+		
+		//display our turn message
+		combatMessageBlock(currentTurn);
+		
+		//detects button click
+		if(imput == 14) {
+			//check if the battle is over
+			checkForVictory();
+
+			//move to the next turn
+			turnsToProcess --;
+			combatTurnPhase = 0;
+		}
+
+		//check if the round is over
+		if(turnsToProcess <= -1){
+			combatPhase = 5;
+			sortedTurnOrder = [];
+			unsortedTurnOrder = [];
+			combatImput = 1;
+			clearButtons();
+		}
+		processButtons();
+	}
+}

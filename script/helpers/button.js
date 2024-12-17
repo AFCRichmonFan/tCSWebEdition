@@ -43,7 +43,18 @@ function processButtons(){
 			if (menuTab == 101) m ++;
 			image(armorI[btn.s+m],btn.x,btn.y,btn.w,btn.h);
 			m=0;
+		} else if (btn.show == 2) { //no image jut txt
+			push()
+			fill("green")
+			translate(btn.x,btn.y)
+			rect(0,0,btn.w,btn.h,10)
+			fill("black")
+			text(btn.title,btn.w/4,(btn.h/2))
+
+			pop()
+		
 		} else {
+			//DEFAULT BUTTON DISPLAY
 			try{
 			image(buttonImages[btn.s],btn.x,btn.y,btn.w,btn.h);
 			}
@@ -54,7 +65,7 @@ function processButtons(){
 		}
 	}
 	for(var i in Buttons){
-		if (buttonHover(Buttons[i]) && Buttons[i].show) toolTip(Buttons[i]);
+		if (buttonHover(Buttons[i]) && Buttons[i].show== true) toolTip(Buttons[i]);
 	}
 }
 function btnClicks(){

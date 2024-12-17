@@ -606,10 +606,10 @@ function addMenuButtons (menuu){
 	if(menuu < 5 && menuu >0){
 		console.log('main inv');
 
-		Buttons.push(new Button(55,25,105,60,1, 101,"Party",false));
-		Buttons.push(new Button(155,25,235,60,2,102,"Inventory",false));
-		Buttons.push(new Button(375,25,125,60,3,103,"Map",false));
-		Buttons.push(new Button(495,25,155,60,4,104,"Settings",false));
+		Buttons.push(new Button(55,25,95,60,1, 101,"Party",2));
+		Buttons.push(new Button(155,25,215,60,2,102,"Inventory",2));
+		Buttons.push(new Button(375,25,105,60,3,103,"  Map",2));
+		Buttons.push(new Button(495,25,135,60,4,104,"Settings",2));
 	}
 
 	switch (menuu){
@@ -1085,19 +1085,19 @@ function displayMenu(menuu){
 			text(curHero.xp + " / " + curHero.xpND,530,200);
 			
 			fill(200,20,20);11
-			text(curHero.Attack(), 450,304);
+			text(curHero.Attack(), 452,301);
 			text("ATK", 442,344);
 			
 			fill(0,191,255);
-			text(curHero.Speed(), 495,256);
+			text(curHero.Speed(), 498,256);
 			text("SPD", 440,256);
 	
 			fill(139,0,139);
-			text(curHero.Defence(), 540,304);
+			text(curHero.Defence(), 541,301);
 			text("DEF", 540,256);
 			
 			fill(20,200,20);
-			text(curHero.Health(), 495,348);
+			text(curHero.Health(), 495,345.5);
 			text("HP", 540,344);
 
 			processButtons();

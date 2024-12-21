@@ -30,12 +30,11 @@ function loadMapImgs(){
 					}
                 			//rect(obj.x, obj.y, obj.w, obj.h);
 				pop();
-					if(obj.t == 4) {
-					} else {
+
 						var ig;
 						if(typeOf(obj.s) == 'Array'){
 							//loop though4 each img for the stored obj
-							ig = obj.s[0][2];
+							ig = obj.s[0][2];	
 							for(var f in obj.s){
 							//default img
 								igChunk = obj.s[f]
@@ -72,7 +71,7 @@ function loadMapImgs(){
 								obj.tick = 0;
 							}
 						}
-					}
+
         		}
 
 }

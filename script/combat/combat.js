@@ -244,7 +244,7 @@ function addTurn(type){
 		//add the turn
 		unsortedTurnOrder.push(
 			new turnImput(combatImput,combatHero,
-				enemies[enemyID],combatHero.name + " attacks" + enemies[enemyID].name));
+				enemies[enemyID],combatHero.name + " attacks " + enemies[enemyID].name + "!"));
 		break;
 
 		case 2: //weapon ability		

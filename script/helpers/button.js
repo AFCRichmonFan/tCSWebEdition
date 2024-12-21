@@ -59,7 +59,7 @@ function processButtons(){
 			image(buttonImages[btn.s],btn.x,btn.y,btn.w,btn.h);
 			}
 			catch{
-			image(buttonImages[0],btn.x,btn.y,btn.w,btn.h);
+			image(buttonImages[6],btn.x,btn.y,btn.w,btn.h);
 
 			}
 		}

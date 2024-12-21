@@ -45,6 +45,41 @@ tiles[0][0].objs.push(
 		]), 
 );
 
+//Wizard at the end of L-1
+tiles[1][7].objs.push( 
+	new mapObj(400,600,100,200,1,15), 
+	new mapObj(300,300,100,100,11,5,"Crazy Wizard",
+		[ //array of chat chunks
+			new chatChunk(
+				["You must obtain the GOLDEN MEDALION\nto proced. Keep exploring\nuntil you find it!"],0,0,0
+			),
+			new chatChunk(
+				["What could that key unlock?"],1,0
+			)
+		]
+	),
+);
+
+//blacksmith
+tiles[1][5].objs.push( 
+	new mapObj(300,400,100,100,11,18,"Female Blacksmith",
+		[ //array of chat chunks
+			new chatChunk(
+				["Feel free to use my anvil to make weapons or armor \nwith the items you've found"],0,0,0
+			),
+		]
+	), 
+   new mapObj(225,450,75,75,4,17), 
+);
+
+
+//test shops
+tiles[0][0].objs.push( 
+	new mapObj(225,450,75,75,4,0),  
+	   new mapObj(100,400,50,50,5,1),
+  	 new mapObj(450,450,75,75,6,1), 
+);
+
 tiles[0][0].objs.push(
   	 new mapObj(100,200,100,100,1,9),
  	 new mapObj(200,200,100,100,0,9),

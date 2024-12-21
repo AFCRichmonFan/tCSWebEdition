@@ -64,10 +64,15 @@ function processButtons(){
 			}
 		}
 	}
+	showToolTips()
+}
+
+function showToolTips(){
 	for(var i in Buttons){
 		if (buttonHover(Buttons[i]) && Buttons[i].show== true) toolTip(Buttons[i]);
 	}
 }
+
 function btnClicks(){
 	for(var i in Buttons){
 		btn = Buttons[i];

@@ -432,6 +432,8 @@ let itemModal = {
 			//places an item bg rect
 			
 			rect(0,0,this.itemSize,this.itemSize);
+
+			image(rarety[itemD.rarety-1],-5,-5,this.itemSize+10,this.itemSize+10)
 			
 			itemX ++;
 
@@ -601,7 +603,7 @@ const Enemies = [
 			new dropRate(6,25),
 			new dropRate(5,25),
 			new dropRate(2,40),
-			new dropRate(37,5),
+			//new dropRate(37,5),
 
 		]
 	),
@@ -613,7 +615,7 @@ const Enemies = [
 			new dropRate(6,50),
 			new dropRate(5,75),
 			new dropRate(2,30),
-			new dropRate(37,5),
+			//new dropRate(37,5),
 		]
 	),
 	new enemy(
@@ -624,7 +626,7 @@ const Enemies = [
 			new dropRate(6,75),
 			new dropRate(5,25),
 			new dropRate(2,60),
-			new dropRate(37,5),
+			//new dropRate(37,5),
 		]
 	),
 	new enemy(
@@ -635,7 +637,7 @@ const Enemies = [
 			new dropRate(6,100),
 			new dropRate(5,50),
 			new dropRate(2,75),
-			new dropRate(37,5),
+			//new dropRate(37,5),
 		]
 	),
 	new enemy(
@@ -646,7 +648,7 @@ const Enemies = [
 			new dropRate(6,72),
 			new dropRate(5,75),
 			new dropRate(2,50),
-			new dropRate(37,5),
+			//new dropRate(37,5),
 		]
 	),
 	new enemy(
@@ -656,7 +658,7 @@ const Enemies = [
 		[
 			new dropRate(1,10),
 			new dropRate(3,50),
-			new dropRate(38,5),
+			//new dropRate(38,5),
 		]
 	),
 	new enemy(
@@ -666,7 +668,7 @@ const Enemies = [
 		[
 			new dropRate(5,75),
 			new dropRate(4,45),
-			new dropRate(39,5),
+			//new dropRate(39,5),
 		]
 	),
 	new enemy(
@@ -676,7 +678,7 @@ const Enemies = [
 		[
 			new dropRate(5,75),
 			new dropRate(4,85),
-			new dropRate(39,5),
+			//new dropRate(39,5),
 		]
 	),
 	new enemy(
@@ -687,7 +689,7 @@ const Enemies = [
 			new dropRate(1,50),
 			new dropRate(0,50),
 			new dropRate(2,5),
-			new dropRate(38,5),
+			//new dropRate(38,5),
 		]
 	),
 ];
@@ -700,11 +702,11 @@ const Enemies = [
 //replaces battleTemplates
 const roasters = [
 	forest = [ 
-		Enemies[0],
+//		Enemies[0],
 		Enemies[1],
-		Enemies[2],
-		Enemies[3],
-		Enemies[4]
+		// Enemies[2],
+		// Enemies[3],
+		// Enemies[4]
 	]
 ];
 
@@ -913,7 +915,7 @@ let abilityList = [
 		),
 		new ability(
             "Charge",
-            "Charge at an enemy. 50% chance to inflict the PAR effect for 2 turns.",
+            "Charge at an enemy. 50% chance to inflict \nthe PAR effect for 2 turns.",
             1,
             [
             	new chunk(6, 3, 2, 2, 0.5),
@@ -921,7 +923,7 @@ let abilityList = [
         ),
 		new ability(
             "Hunker Down",
-            "Hunkers down and increases \n DEF by 75% for 2 turns",
+            "Hunkers down and increases \n\DEF by 75% for 2 turns",
             0,
             [
             	new chunk(2, 6, 2, 0.75),
@@ -1652,8 +1654,17 @@ function draw() {
 	} else if(combatPhase == 6){
 		if(combatOutcome){
 			if(Buttons.length == 0){
-				Buttons.push( new Button(50,500,100,100,14,0,"Next"));
+				Buttons.push( new Button(50,500,100,100,14,0,"Next",true));
+				var row = 0;
+				for(var i in rewards){
+					row = floor(i / 6)
+					col = i - 6 * row
+
+					Buttons.push( new Button( 25+110*col ,270 + 100*row,100,100,14,0,rewards[i].name,true));
+					//text(rewards[i].name,100+110*i);
+				}
 			}
+
 			push();
 				textSize(50);
 			fill(0);
@@ -1666,10 +1677,15 @@ function draw() {
 				rect(100,170,300*(combatHero.og.xp/combatHero.og.xpND),50);
 
 					var rewardMsgs = "";
+					var row = 0
+					var c = 0
 				for(var i in rewards){
-					image(items[rewards[i].id],100+110*i,300,100,100);
+					row = Math.floor( i / 6)
+					c = i - 6 * row
+					image(items[rewards[i].id],25+110*c,270 + 100*row,100,100);
 					text(rewards[i].name,100+110*i);
-				}	
+				}
+				showToolTips()
 				fill(0);
 				text(rewardMsgs,100,300);
 			pop();
@@ -1684,7 +1700,7 @@ function draw() {
 		} else {
 			textSize(50);
 			fill(0);
-			text("Sorry! All heros have fainted, please try again!",350,350);
+			text("Sorry! All heros have fainted, please try again!",350,250);
 		}
 	}
 	//overworld

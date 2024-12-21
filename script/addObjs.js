@@ -45,6 +45,15 @@ tiles[0][0].objs.push(
 		]), 
 );
 
+//enemies for first hallway
+tiles[1][1].objs.push( 
+	new mapObj(200,150,50,50,2,1), 
+   new mapObj(350,250,50,50,2,1), 
+   new mapObj(550,500,50,50,2,1), 
+);
+
+
+
 //Wizard at the end of L-1
 tiles[1][7].objs.push( 
 	new mapObj(400,600,100,200,1,15), 
@@ -135,6 +144,102 @@ class chatChunk {
 	}
 }
 */
+
+
+//ENEMIES
+tiles[3][0].objs.push( 
+	new mapObj(350,400,50,50,2,1), 
+   new mapObj(450,550,50,50,2,1), 
+   new mapObj(600,400,50,50,2,1), 
+); 
+tiles[4][0].objs.push( 
+	new mapObj(100,500,50,50,2,1), 
+); 
+tiles[4][1].objs.push( 
+	new mapObj(300,300,150,150,2,1), 
+   new mapObj(150,375,75,75,2,1), 
+   new mapObj(375,525,75,75,2,1), 
+   new mapObj(450,225,75,75,2,1), 
+); 
+tiles[4][2].objs.push( 
+	new mapObj(375,450,75,75,2,1), 
+   new mapObj(150,300,75,75,2,1), 
+   new mapObj(300,75,75,75,2,1), 
+); 
+tiles[3][1].objs.push( 
+	new mapObj(225,300,75,75,2,1), 
+   new mapObj(300,400,50,50,2,1), 
+   new mapObj(300,150,50,50,2,1), 
+); 
+tiles[3][2].objs.push( 
+	new mapObj(450,400,50,50,2,1), 
+   new mapObj(150,100,50,50,2,1), 
+); 
+tiles[2][4].objs.push( 
+	new mapObj(350,350,50,50,2,1), 
+   new mapObj(150,400,50,50,2,1), 
+   new mapObj(100,150,50,50,2,1), 
+   new mapObj(550,400,50,50,2,1), 
+); 
+tiles[1][4].objs.push( 
+	new mapObj(400,350,50,50,2,1), 
+   new mapObj(550,400,50,50,2,1), 
+   new mapObj(100,400,50,50,2,1), 
+); 
+tiles[2][2].objs.push( 
+	new mapObj(200,100,0,-100,2,1), 
+   new mapObj(300,100,50,50,2,1), 
+); 
+tiles[2][3].objs.push( 
+	new mapObj(350,250,50,50,2,1), 
+   new mapObj(150,150,50,50,2,1), 
+); 
+tiles[1][3].objs.push( 
+	new mapObj(500,250,50,50,2,1), 
+   new mapObj(350,50,50,50,2,1), 
+); 
+tiles[2][2].objs.push( 
+	new mapObj(300,400,50,50,2,1), 
+   new mapObj(150,450,75,75,2,1), 
+); 
+tiles[1][2].objs.push( 
+	new mapObj(375,375,75,75,2,1), 
+   new mapObj(525,525,75,75,2,1), 
+); 
+tiles[0][2].objs.push( 
+	new mapObj(300,200,100,100,2,1), 
+   new mapObj(400,300,100,100,2,1), 
+); 
+tiles[0][3].objs.push( 
+	new mapObj(350,300,50,50,2,1), 
+   new mapObj(350,425,25,25,2,1), 
+   new mapObj(375,600,25,25,2,1), 
+); 
+tiles[0][4].objs.push( 
+	new mapObj(300,250,50,50,2,1), 
+   new mapObj(450,400,50,50,2,1), 
+); 
+tiles[0][5].objs.push( 
+	new mapObj(350,400,50,50,2,1), 
+   new mapObj(400,500,50,50,2,1), 
+); 
+tiles[0][6].objs.push( 
+	new mapObj(400,450,50,50,2,1), 
+   new mapObj(350,200,50,50,2,1), 
+); 
+tiles[1][6].objs.push( 
+	new mapObj(50,500,50,50,2,1), 
+   new mapObj(500,550,50,50,2,1), 
+); 
+tiles[1][5].objs.push( 
+	new mapObj(150,100,50,50,2,1), 
+); 
+tiles[2][5].objs.push( 
+	new mapObj(200,150,50,50,2,1), 
+); 
+tiles[2][6].objs.push( 
+	new mapObj(250,300,50,50,2,1), 
+);
 
 tiles[0][0].objs.push(
   	 new mapObj(0,600,100,100,[1,180],4),

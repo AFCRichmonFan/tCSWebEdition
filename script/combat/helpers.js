@@ -34,7 +34,9 @@ function dealDamage (hero, enemy){
 }
 function calculatePartyLevel () {
 	var level1 = heroData[heroSquad[0]].level;
-	var level2 = heroData[heroSquad[1]].level;
+	
+	var level2 = 0;
+	if(heroSquad[1] != -1) level2 = heroData[heroSquad[1]].level;
 
 	var level3 = 0;
 	if(heroSquad[2] != -1) level3 = heroData[heroSquad[2]].level;

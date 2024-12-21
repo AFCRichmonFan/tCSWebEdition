@@ -59,15 +59,20 @@ function processButtons(){
 			image(buttonImages[btn.s],btn.x,btn.y,btn.w,btn.h);
 			}
 			catch{
-			image(buttonImages[0],btn.x,btn.y,btn.w,btn.h);
+			image(buttonImages[6],btn.x,btn.y,btn.w,btn.h);
 
 			}
 		}
 	}
+	showToolTips()
+}
+
+function showToolTips(){
 	for(var i in Buttons){
 		if (buttonHover(Buttons[i]) && Buttons[i].show== true) toolTip(Buttons[i]);
 	}
 }
+
 function btnClicks(){
 	for(var i in Buttons){
 		btn = Buttons[i];

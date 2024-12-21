@@ -204,7 +204,7 @@ function actionSelection(action){
 		case 6: //try to run from combat
 			
 		combatImput = 6; //all we need is to run
-		targetType = 4; //team target
+		targetType = 0; //team target
 			break;
 		}
 }
@@ -244,7 +244,7 @@ function addTurn(type){
 		//add the turn
 		unsortedTurnOrder.push(
 			new turnImput(combatImput,combatHero,
-				enemies[enemyID],combatHero.name + " attacks" + enemies[enemyID].name));
+				enemies[enemyID],combatHero.name + " attacks " + enemies[enemyID].name + "!"));
 		break;
 
 		case 2: //weapon ability		
@@ -485,7 +485,7 @@ function processTurns() {
 
 		//load gui
 		clearButtons();
-		Buttons.push( new Button(50,500,100,100,14,0,"Next"));
+		Buttons.push( new Button(50,550,100,100,14,0,"Next"));
 		loadBattleStats();
 		
 		//move to displaying the data that was just processed

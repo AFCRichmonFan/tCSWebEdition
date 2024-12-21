@@ -38,6 +38,12 @@ function calculateChances ()  {
 
 	for(var i in chances) {
 		if(chances[i] > 100) chances[i] = 100;
+	}	
+
+	enchantCost = 0
+	for(var i in catalystRares){
+		cat = catalystRares[i]
+		enchantCost += 2 * 100 * (3**cat)
 	}
 }
 
@@ -85,6 +91,24 @@ function detectMenuImput(menuu){
 				addMenuButtons(menu);
 			}
 		}
+
+	if(phase == 1){
+		switch(menu){
+			case 0:
+				if(imput == 1){ //new game
+					phase = 3;
+					clearButtons();
+				}
+				break;
+			case 1: //load game save
+				if(imput == 98){
+					menu = 9;
+					addMenuButtons(menu);
+				}
+				break;
+		}
+	} else {
+
 	switch (menu){
 		
 		case 9:
@@ -517,6 +541,15 @@ function detectMenuImput(menuu){
 
 					if(enchantWeapon == 0) check = true;
 
+					if(glamCoins < enchantCost) return
+
+					var hasCat = false
+					for (var c in catalystRares){
+						if(catalystRares[c] != 0) hasCat = true
+					}
+
+					if (!hasCat) return;
+
 					if(!check) return;
 					
 					console.log('enchant time!');
@@ -530,6 +563,8 @@ function detectMenuImput(menuu){
 							catalysts[i] = 0;
 						}
 					}
+
+					
 
 					enchant(enchantWeapon);
 
@@ -586,6 +621,8 @@ function detectMenuImput(menuu){
 
 }
 
+}
+
 function displaySellItem(){
 
 	if(typeOf(sellItem) == "item"){
@@ -614,6 +651,12 @@ function addMenuButtons (menuu){
 	}
 
 	switch (menuu){
+
+		case 0:
+			Buttons.push(new Button(100,300,200,100,1,4,"New Game",true));
+			Buttons.push(new Button(350,300,200,100,2,3,"Load Save",true));
+
+			break;
 
 
 		case 24:
@@ -648,6 +691,7 @@ function addMenuButtons (menuu){
 
 		case 22:
 			
+		if( phase == 5){
 			Buttons.push(new Button( 15,25,40,40,-1,0,'Print to Console',true));
 			Buttons.push(new Button( 15,75,40,40,-2,0,'Paint Mode Configuration',true));
 			Buttons.push(new Button( 15,125,40,40,-3,0,'Drag + Drop Mode',true));
@@ -671,9 +715,7 @@ function addMenuButtons (menuu){
 				}
 			}
 			}
-
-
-
+		}
 			break;
 	
 		case 21:
@@ -785,7 +827,7 @@ function addMenuButtons (menuu){
 
 			for(var i in heroData){
 
-				Buttons.push( new Button (40+100 * x,130+ 100 * y, 75, 75,JSON.parse(i)+80,0,heroData[i].name ,true ));
+				Buttons.push( new Button (40+100 * x,130+ 100 * y, 75, 75,JSON.parse(i)+80,(heroData[i].sprite + 16),heroData[i].name ,true ));
 
 
 				for( var h in heroSquad){
@@ -819,8 +861,8 @@ function addMenuButtons (menuu){
 		case 2:
 					itemModal.x = 50;
 					itemModal.y = 150;
-					itemModal.width= 500;
-					itemModal.height = 600;
+					itemModal.height= 600;
+					itemModal.width = 500;
 
 			itemModal.filterLock = false;
 
@@ -877,6 +919,7 @@ function addMenuButtons (menuu){
 
 			itemModal.height = 400;
 			itemModal.filterLock = false;
+			itemModal.clearFilters()
 
 			itemModal.calculateSize();
 			itemModal.loadButtons();
@@ -929,8 +972,8 @@ function addMenuButtons (menuu){
 					itemModal.toggle = true;
 					itemModal.x = 50;
 					itemModal.y = 150;
-					itemModal.width= 500;
-					itemModal.height = 600;
+					itemModal.width= 400;
+					itemModal.height = 500;
 					itemModal.calculateSize();
 					itemModal.filterLock = true;
 					itemModal.loadButtons();
@@ -993,6 +1036,20 @@ function displayMenu(menuu){
 	//generic menu data
 	
 	fill( 244, 164,  96 );
+
+	if(phase == 1){
+		switch(menu){
+			case 0:
+				push()
+					fill(0)
+					textSize(50)
+					text("TCS", 250,250)
+
+
+				pop()
+		}
+
+	} else {
 
 	
 	if(menu == 13){
@@ -1064,10 +1121,10 @@ function displayMenu(menuu){
 			image(statBG,250,50,600,600);
 			var curHero = heroData[invHero];
 			textSize(40);
-			fill(0);
-			rect(50,80,100,10);
+	
 			
 			textSize(30);
+			fill(0);
 			text(curHero.name,390,145);
 			text("Lvl: " + curHero.level,405,205);
 
@@ -1102,13 +1159,26 @@ function displayMenu(menuu){
 			text(curHero.Health(), 495,345.5);
 			text("HP", 540,344);
 
+			fill(0)
+			textSize(30)
+			text(abilityList[curHero.wpn.ability].name, 455,435.5);
+			text(abilityList[curHero.ability1].name, 455,515.5);
+
 			processButtons();
+			
+			fill(255,255,255,50);
+			rect(55,25,95,60);
 
 			break; //end menu 0
 		case 2:
 			//items inventory
-
+			//itemModal.clearFilters()
+			itemModal.reload();
 			itemModal.display();
+
+
+			fill(255,255,255,50);
+			rect(155,25,215,60);
 
 			break;
 		case 3:
@@ -1138,7 +1208,12 @@ function displayMenu(menuu){
 
 			rect(0 + 29 * mx,0 + 29 * my,29,29);
 
+
 			pop();
+
+			
+			fill(255,255,255,50);
+			rect(375,25,105,60);
 
 			break;
 		case 22:
@@ -1152,7 +1227,7 @@ function displayMenu(menuu){
 			textSize(30);
 			strokeWeight(5);
 			for(var g = 0; g < 5; g++){
-				for(var h = 0; h < 5; h++){
+				for(var h = 0; h < 3; h++){
 					rect(50+90*g,90+115*h,75,75);
 				}
 			}
@@ -1161,12 +1236,14 @@ function displayMenu(menuu){
 			processButtons();
 			text("Blacksmith's shop",90,70);
 			strokeWeight(20);
-			line(500,0,500,700);
+			//line(500,0,500,700);
 			
 			if(displayR){
-				textSize(10);
-				text(rDisplay.name,530,100);
+				fill(0)
+				text(rDisplay.name,130,500);
 				fill(200,20,20);
+				
+				
 				textSize(20);
 				if(invSearch(rDisplay.item1) >= rDisplay.amount1) fill(20,200,20);
 				text(invSearch(rDisplay.item1) + "x",630,230);
@@ -1191,6 +1268,7 @@ function displayMenu(menuu){
 			fill('#667e99');
 			rect(395,545,100,100);
 
+			itemModal.reload()
 			itemModal.display();
 			
 			textSize(25);
@@ -1209,41 +1287,7 @@ function displayMenu(menuu){
 			break;
 
 
-		case 5: //blacksmith's
-			textSize(30);
-			strokeWeight(5);
-			for(var g = 0; g < 5; g++){
-				for(var h = 0; h < 5; h++){
-					rect(50+90*g,90+115*h,75,75);
-				}
-			}
-			rect(540,200,75,75);
-			rect(540,350,75,75);
-			processButtons();
-			text("Blacksmith's shop",90,70);
-			strokeWeight(20);
-			line(500,0,500,700);
-			
-			if(displayR){
-				textSize(10);
-				text(rDisplay.name,530,100);
-				fill(200,20,20);
-				textSize(20);
-				if(invSearch(rDisplay.item1) >= rDisplay.amount1) fill(20,200,20);
-				text(invSearch(rDisplay.item1) + "x",630,230);
-	
-				
-				fill(200,20,20);
-				if(invSearch(rDisplay.item2) >= rDisplay.amount2) fill(20,200,20);
-				text(invSearch(rDisplay.item2) + "x",630,380);
-	
-				fill(255);
-				text(rDisplay.amount1 + "x",630,270);
-				text(rDisplay.amount2 + "x",630,420);
-			}
-			
 
-			break;
 
 		case 6: //merch shop
 
@@ -1316,9 +1360,21 @@ function displayMenu(menuu){
 				fill(0);
 				if(chances[3] != 0) text('MYTHICAL',20,-chances[3]/100*350 + 20);
 				
-
-
 				pop();
+
+				fill(0)
+				textSize(25)
+				text("Glam Coins: " + glamCoins,150,570)
+				text("Cost: " + enchantCost,150,600)
+				textSize(15)
+				if(glamCoins < enchantCost) 	text("Insufficent funds!",150,620)
+
+				var hasCat = false
+				for (var c in catalystRares){
+					if(catalystRares[c] != 0) hasCat = true
+				}
+				if(!hasCat) text("Need a catalyst! ",150,640)
+
 		
 			} else {
 				itemModal.display();
@@ -1327,6 +1383,7 @@ function displayMenu(menuu){
 			break;
 
 	}
+}
 }
 
 
@@ -1627,6 +1684,8 @@ const Edata = {
 
 var chances = [0,0,0,0];
 
+let enchantCost = 0;
+
 function resetChances () {
 	chances = [0,0,0,0];
 }
@@ -1655,6 +1714,8 @@ function enchant (item) {
 
 	//aplies the new enchantment!
 	item.enchantment = choice;
+
+	glamCoins -= enchantCost
 
 	return;
 }

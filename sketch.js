@@ -95,7 +95,8 @@ let sideQuests = [
 
 		],
 		[],
-		1000000
+		1000000,
+		2
 	),
 	new quest (
 		'Chapter 1 - Find a Way Out',
@@ -199,7 +200,7 @@ var menu = 0;
 
 let menuTab = 0;
 let mx = 0;
-let my = 0;
+let my = 5;
 let combatImput = 0;
 let combatPhase = 0;
 let rDisplay = 0;
@@ -226,7 +227,7 @@ let speedVelo = 0.1;
 let maxVelo = 5;
 
 //the current heros that are in the sqap (-1 = none)
-let heroSquad = [0,1,-1];
+let heroSquad = [0,-1,-1];
 
 //function that can tell if the item should be displayed in the modal
 function mtm (id){
@@ -382,7 +383,7 @@ let itemModal = {
 
 		//create the bg of the modal
 		rect(this.x,     this.y,
-		     this.width, this.height);
+		     this.height, this.width);
 
 		fill(0);
 
@@ -399,8 +400,8 @@ let itemModal = {
 
 		for(var i in this.filters){
 			push();
-				translate(this.x + 45 * JSON.parse(this.filters[i]),this.y-45);
-				if(!this.filterLock) rect(0,0,40,40);
+				translate(this.x + 47 * JSON.parse(this.filters[i]),this.y-48);
+				if(!this.filterLock) rect(0,0,45,45,10);
 			pop();
 		}
 
@@ -431,6 +432,8 @@ let itemModal = {
 			//places an item bg rect
 			
 			rect(0,0,this.itemSize,this.itemSize);
+
+			image(rarety[itemD.rarety-1],-5,-5,this.itemSize+10,this.itemSize+10)
 			
 			itemX ++;
 
@@ -489,13 +492,12 @@ let itemModal = {
 
 		if(!this.filterLock){
 		Buttons.push(new Button(this.x+5,this.y-45,40,40,-1,0,'clear filters',true));
-		
 		Buttons.push(new Button(this.x+50,this.y-45,40,40,-11,0,'crafting items',true));
-		Buttons.push(new Button(this.x+95,this.y-45,40,40,-12,0,'weapons',true));
-		Buttons.push(new Button(this.x+140,this.y-45,40,40,-13,0,'armor',true));
-		Buttons.push(new Button(this.x+185,this.y-45,40,40,-14,0,'catalysts',true));
-		Buttons.push(new Button(this.x+230,this.y-45,40,40,-15,0,'portions',true));
-		Buttons.push(new Button(this.x+275,this.y-45,40,40,-16,0,'brewing ingredients',true));
+		Buttons.push(new Button(this.x+97,this.y-45,40,40,-12,0,'weapons',true));
+		Buttons.push(new Button(this.x+145,this.y-45,40,40,-13,0,'armor',true));
+		Buttons.push(new Button(this.x+192,this.y-45,40,40,-14,0,'catalysts',true));
+		//Buttons.push(new Button(this.x+230,this.y-45,40,40,-15,0,'portions',true));
+		//Buttons.push(new Button(this.x+285,this.y-45,40,40,-16,0,'brewing ingredients',true));
 		}
 
 			
@@ -601,7 +603,7 @@ const Enemies = [
 			new dropRate(6,25),
 			new dropRate(5,25),
 			new dropRate(2,40),
-			new dropRate(37,5),
+			//new dropRate(37,5),
 
 		]
 	),
@@ -613,7 +615,7 @@ const Enemies = [
 			new dropRate(6,50),
 			new dropRate(5,75),
 			new dropRate(2,30),
-			new dropRate(37,5),
+			//new dropRate(37,5),
 		]
 	),
 	new enemy(
@@ -624,7 +626,7 @@ const Enemies = [
 			new dropRate(6,75),
 			new dropRate(5,25),
 			new dropRate(2,60),
-			new dropRate(37,5),
+			//new dropRate(37,5),
 		]
 	),
 	new enemy(
@@ -635,7 +637,7 @@ const Enemies = [
 			new dropRate(6,100),
 			new dropRate(5,50),
 			new dropRate(2,75),
-			new dropRate(37,5),
+			//new dropRate(37,5),
 		]
 	),
 	new enemy(
@@ -646,7 +648,7 @@ const Enemies = [
 			new dropRate(6,72),
 			new dropRate(5,75),
 			new dropRate(2,50),
-			new dropRate(37,5),
+			//new dropRate(37,5),
 		]
 	),
 	new enemy(
@@ -656,7 +658,7 @@ const Enemies = [
 		[
 			new dropRate(1,10),
 			new dropRate(3,50),
-			new dropRate(38,5),
+			//new dropRate(38,5),
 		]
 	),
 	new enemy(
@@ -666,7 +668,7 @@ const Enemies = [
 		[
 			new dropRate(5,75),
 			new dropRate(4,45),
-			new dropRate(39,5),
+			//new dropRate(39,5),
 		]
 	),
 	new enemy(
@@ -676,7 +678,7 @@ const Enemies = [
 		[
 			new dropRate(5,75),
 			new dropRate(4,85),
-			new dropRate(39,5),
+			//new dropRate(39,5),
 		]
 	),
 	new enemy(
@@ -687,7 +689,7 @@ const Enemies = [
 			new dropRate(1,50),
 			new dropRate(0,50),
 			new dropRate(2,5),
-			new dropRate(38,5),
+			//new dropRate(38,5),
 		]
 	),
 ];
@@ -700,11 +702,11 @@ const Enemies = [
 //replaces battleTemplates
 const roasters = [
 	forest = [ 
-		Enemies[0],
+//		Enemies[0],
 		Enemies[1],
-		Enemies[2],
-		Enemies[3],
-		Enemies[4]
+		// Enemies[2],
+		// Enemies[3],
+		// Enemies[4]
 	]
 ];
 
@@ -913,7 +915,7 @@ let abilityList = [
 		),
 		new ability(
             "Charge",
-            "Charge at an enemy. 50% chance to inflict the PAR effect for 2 turns.",
+            "Charge at an enemy. 50% chance to inflict \nthe PAR effect for 2 turns.",
             1,
             [
             	new chunk(6, 3, 2, 2, 0.5),
@@ -921,7 +923,7 @@ let abilityList = [
         ),
 		new ability(
             "Hunker Down",
-            "Hunkers down and increases \n DEF by 75% for 2 turns",
+            "Hunkers down and increases \n\DEF by 75% for 2 turns",
             0,
             [
             	new chunk(2, 6, 2, 0.75),
@@ -938,12 +940,7 @@ let heroData = [
 		0,
 		defaultWeapon,defaultArmor,
 	),
-	new hero("Mothi",1,
-		4,2,3,3,
-		1,0,
-		1,
-		defaultWeapon,defaultArmor,
-	),
+	
 ];
 
 let allHeros = [
@@ -985,6 +982,11 @@ let allHeros = [
                                 new chunk(5, 7, 2, -.25)
                         ]
 		),
+		defaultWeapon,defaultArmor,
+	),new hero("Mothi",1,
+		4,2,3,3,
+		1,0,
+		1,
 		defaultWeapon,defaultArmor,
 	),
 
@@ -1146,6 +1148,9 @@ heroCombatSprites.push(
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-Gate-64ed611a6703d.png'));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-wearebackiykyk-6761bc348b447.png'));
 
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSAnvil-67672268ab221.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCsSpriteOutline2-676725bbd048c.png'));
+	
 	combatBackgrounds.push("https://www.myteklab.com/user_assets/930-DungeonBatlteBackground-6421ebdb3de1d.png");
 	//mapImages.push(new mapImg(''));
 	
@@ -1196,8 +1201,12 @@ heroCombatSprites.push(
 	buttonImages[3] = loadImage('https://www.myteklab.com/user_assets/930-pixelart-project-61d619c3186ef.png');
 	buttonImages[4] = loadImage('https://www.myteklab.com/user_assets/930-pixelart-project-61d619b89e372.png');
 	buttonImages[5] = loadImage('https://www.myteklab.com/user_assets/930-NewFile-641cdcbc6c050.png');
+	
 	buttonImages[22] = loadImage('https://www.myteklab.com/user_assets/930-ForgeButton-61aebad6ab578.png');
 	
+	buttonImages[16] = loadImage('https://www.myteklab.com/user_assets/930-Izsak1-6761f9e4d9664.png');
+	buttonImages[17] = loadImage('https://www.myteklab.com/user_assets/930-Izsak1-6761f9e4d9664.png');
+
 	buttonImages[32] = loadImage('https://www.myteklab.com/user_assets/930-partswap0-61b93aa20744a.png');
 	buttonImages[33] = loadImage('https://www.myteklab.com/user_assets/930-partswap1-61b93aa9b5715.png');
 	buttonImages[34] = loadImage('https://www.myteklab.com/user_assets/930-partswap2-61b93aa74adb9.png');
@@ -1233,6 +1242,7 @@ var binds = {
         Z: "editor",
         X: "",
         C: "",
+		I: "inventory"
 }
 
 function findBind (bind) {
@@ -1256,7 +1266,9 @@ var keyImput = {
 	
 	interact: false,
 
-	editor: false
+	editor: false,
+
+	inventory: false
 }
 
 var press = false;
@@ -1264,7 +1276,6 @@ var press = false;
 function keyPressed() {
 	if(phase == 3){ //overworld
 			//xVelo = 0;
-			//yVelo = 0;
 		for(var i in keyImput){
 			//keyImput[i] = false;
 		}
@@ -1279,6 +1290,7 @@ function keyPressed() {
 
 
 function keyReleased() {
+
 
 	if(key === 'P'){
 		//switch from overwold to itemEdit and back again
@@ -1324,6 +1336,7 @@ function keyReleased() {
 		if(keyImput['editor']){
 			phase = 5;
 			addMenuButtons(22);
+			keyImput['editor'] = false;
 			return;
 		}
 		try {
@@ -1331,7 +1344,24 @@ function keyReleased() {
 			
 		} catch {}
 			//console.log(binds[key]);
-			if(binds[key] == 'interact' && press){
+			if(binds[key] == 'inventory' && press){
+				if(menu > 0){
+					if(menu == 11){
+						return;
+					}
+					clearButtons();
+					menu = 0;
+					w = true;
+					chat = 0;
+					itemModal.toggle = false;
+					return;
+				} else {
+
+					console.log('menu = 1');
+					menu = 1;
+					addMenuButtons(1); //display inv btns
+				}
+			} else if (binds[key] == 'interact' && press) {
 				console.log(shopOver);
 				if(menu > 0){
 					if(menu == 11){
@@ -1397,9 +1427,7 @@ function keyReleased() {
 					addMenuButtons(shopOver); //display shop's btns
 					//menu = shopOver;
 				} else {
-					console.log('menu = 1');
-					menu = 1;
-					addMenuButtons(1); //display inv btns
+
 				}
 				press = false;
 			
@@ -1442,6 +1470,8 @@ function keyReleased() {
 		}
 	}
 	*/
+
+		keyImput[binds[key]] = false;
 }
 //sets up the canvas size
 function setup() {
@@ -1485,6 +1515,7 @@ function setup() {
 	statusImgs.push(overwatch);
   createCanvas(700, 700);
 	background(220);
+	addMenuButtons(0)
 }
 
 //var to change btn size on hover
@@ -1527,16 +1558,16 @@ function draw() {
 
 	if(phase == 1){
 
-	//console.log(soundSystem.tracks['Forest']);
+		//console.log(soundSystem.tracks['Forest']);
 
-		
-	displayMenu(menu);
+			
+		displayMenu(menu);
 
 
-	phase = 3;
+		//phase = 3;
 
-	//battle phase
-} else if (phase == 2){
+		//battle phase
+	} else if (phase == 2){
 
 	//if we aren't on the victory screen:
 	if(combatPhase != 6){
@@ -1623,8 +1654,17 @@ function draw() {
 	} else if(combatPhase == 6){
 		if(combatOutcome){
 			if(Buttons.length == 0){
-				Buttons.push( new Button(50,500,100,100,14,0,"Next"));
+				Buttons.push( new Button(50,500,100,100,14,0,"Next",true));
+				var row = 0;
+				for(var i in rewards){
+					row = floor(i / 6)
+					col = i - 6 * row
+
+					Buttons.push( new Button( 25+110*col ,270 + 100*row,100,100,14,0,rewards[i].name,true));
+					//text(rewards[i].name,100+110*i);
+				}
 			}
+
 			push();
 				textSize(50);
 			fill(0);
@@ -1637,10 +1677,15 @@ function draw() {
 				rect(100,170,300*(combatHero.og.xp/combatHero.og.xpND),50);
 
 					var rewardMsgs = "";
+					var row = 0
+					var c = 0
 				for(var i in rewards){
-					image(items[rewards[i].id],100+110*i,300,100,100);
+					row = Math.floor( i / 6)
+					c = i - 6 * row
+					image(items[rewards[i].id],25+110*c,270 + 100*row,100,100);
 					text(rewards[i].name,100+110*i);
-				}	
+				}
+				showToolTips()
 				fill(0);
 				text(rewardMsgs,100,300);
 			pop();
@@ -1655,7 +1700,7 @@ function draw() {
 		} else {
 			textSize(50);
 			fill(0);
-			text("Sorry! All heros have fainted, please try again!",350,350);
+			text("Sorry! All heros have fainted, please try again!",350,250);
 		}
 	}
 	//overworld
@@ -2453,8 +2498,8 @@ var battleStatBlock = (entity,x,y) => {
 var combatMessageBlock = (data) => {
 	push();
 		fill(0);
-
-		text(data.msg,100,100);	
+		textSize(30)
+		text(data.msg,250,600);	
 	
 	pop();
 }

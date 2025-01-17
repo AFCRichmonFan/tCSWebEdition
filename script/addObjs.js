@@ -84,9 +84,9 @@ tiles[1][5].objs.push(
 
 //test shops
 tiles[0][0].objs.push( 
-	new mapObj(225,450,75,75,4,0),  
-	   new mapObj(100,400,50,50,5,1),
-  	 new mapObj(450,450,75,75,6,1), 
+	//new mapObj(225,450,75,75,4,0),  
+	//  new mapObj(100,400,50,50,5,1),
+  //	 new mapObj(450,450,75,75,6,1), 
 );
 
 tiles[0][0].objs.push(
@@ -117,7 +117,7 @@ tiles[0][0].objs.push(
 		]
 	),
 	//CHANGE THIS 300 TO 100
-	new mapObj(300,500,100,100,11,[[0,0,15],[0,3,7,3]],"South Gate",
+	new mapObj(100,500,100,100,11,[[0,0,15],[0,3,7,3]],"South Gate",
 	[ //array of chat chunks
 	  new chatChunk(
 		  ["It seems the gate is locked..."],0

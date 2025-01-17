@@ -32,9 +32,14 @@ tiles[0][0].objs.push(
  	 new mapObj(500,125,100,25,1,11), 
 );//vertical jail cell
 
+//mothi sprite
+tiles[0][0].objs.push( 
+	new mapObj(400,100,100,100,1,[[0,0,20],[0,2,21]]), 
+);
+
 //table with key
 tiles[0][0].objs.push( 
-	new mapObj(525,375,75,75,11,[[0,0,16],[0,1,15]],"Table",
+	new mapObj(525,375,75,75,11,[[0,0,16],[0,1,19]],"Table",
 	  	[ //array of chat chunks
 			new chatChunk(
 				["The key lies on the table...\nYou pick it up!"],0,0,0
@@ -117,7 +122,7 @@ tiles[0][0].objs.push(
 		]
 	),
 	//CHANGE THIS 300 TO 100
-	new mapObj(100,500,100,100,11,[[0,0,15],[0,3,7,3]],"South Gate",
+	new mapObj(100,500,100,100,11,[[0,0,15],[0,3,21,3]],"South Gate",
 	[ //array of chat chunks
 	  new chatChunk(
 		  ["It seems the gate is locked..."],0

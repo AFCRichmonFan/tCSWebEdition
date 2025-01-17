@@ -1150,7 +1150,10 @@ heroCombatSprites.push(
 
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCSAnvil-67672268ab221.png'));
 	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-tCsSpriteOutline2-676725bbd048c.png'));
-	
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-emptytable-678a8bfb07c2d.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-Mothi-678a8bc88675d.png'));
+	mapImages.push(new mapImg('https://www.myteklab.com/user_assets/930-NewFile-678a8f994d080.png'));
+
 	combatBackgrounds.push("https://www.myteklab.com/user_assets/930-DungeonBatlteBackground-6421ebdb3de1d.png");
 	//mapImages.push(new mapImg(''));
 	

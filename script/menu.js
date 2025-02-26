@@ -98,6 +98,8 @@ function detectMenuImput(menuu){
 				if(imput == 1){ //new game
 					phase = 3;
 					clearButtons();
+					soundSystem.RESTART(newTile.sfx);
+					soundSystem.PLAY(newTile.sfx);
 				}
 				break;
 			case 1: //load game save
@@ -1042,8 +1044,10 @@ function displayMenu(menuu){
 			case 0:
 				push()
 					fill(0)
-					textSize(50)
+					textSize(40)
 					text("TCS", 250,250)
+					text("WASD to move, 'Q' to interact", 150,450)
+					text("'I' to open inventory", 150,510)
 
 
 				pop()
@@ -1161,13 +1165,13 @@ function displayMenu(menuu){
 
 			fill(0)
 			textSize(30)
-			text(abilityList[curHero.wpn.ability].name, 455,435.5);
-			text(abilityList[curHero.ability1].name, 455,515.5);
+			text(abilityList[curHero.wpn.ability].name, 465,435.5);
+			text(abilityList[curHero.ability1].name, 465,515.5);
 
 			processButtons();
 			
 			fill(255,255,255,50);
-			rect(55,25,95,60);
+			rect(55,25,95,60,10);
 
 			break; //end menu 0
 		case 2:
@@ -1178,7 +1182,7 @@ function displayMenu(menuu){
 
 
 			fill(255,255,255,50);
-			rect(155,25,215,60);
+			rect(155,25,215,60,10);
 
 			break;
 		case 3:

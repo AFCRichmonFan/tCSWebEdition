@@ -1557,9 +1557,12 @@ function draw() {
 	imput = btnClicks();
 	processButtons();
 	//if on the main menu
+
+
 	
 
 	if(phase == 1){
+		
 
 		//console.log(soundSystem.tracks['Forest']);
 
